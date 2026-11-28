@@ -3,7 +3,7 @@ import Cookies from "js-cookie";
 
 const THEME_COOKIE_KEY = "themeMode";
 const DEFAULT_THEME = "light";
-const THEMES = ["light", "dark", "brutalist"];
+const THEMES = ["light", "dark", "brutalist", "telegram"];
 
 export const useColorScheme = () => {
   const [themeMode, setThemeMode] = useState(DEFAULT_THEME);
