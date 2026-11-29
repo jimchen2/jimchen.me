@@ -219,10 +219,6 @@ html[data-theme="telegram"] .mobile-menu {
   box-shadow: var(--tg-shadow-pane) !important;
 }
 
-html[data-theme="telegram"] .mobile-menu__theme-label {
-  color: var(--tg-text-secondary) !important;
-}
-
 html[data-theme="telegram"] .mobile-menu a {
   color: var(--tg-text);
   text-decoration: none;
@@ -928,3 +924,131 @@ html[data-theme="telegram"] .modal-body::-webkit-scrollbar-thumb {
   }
 }
 
+/* ── Archive page ───────────────────────────────────────────────────────── */
+
+html[data-theme="telegram"] .archive-title {
+  color: var(--tg-text) !important;
+  font-family: inherit !important;
+  font-size: 2.5rem !important;
+  font-weight: 500 !important;
+  line-height: 1.2 !important;
+}
+
+html[data-theme="telegram"] .archive-intro {
+  color: var(--tg-text-secondary);
+  font-family: inherit !important;
+  font-size: 1rem;
+  opacity: 1;
+}
+
+html[data-theme="telegram"] .archive-section-title {
+  color: var(--tg-text-secondary) !important;
+  font-family: inherit !important;
+  letter-spacing: 0.04em;
+  opacity: 1;
+}
+
+html[data-theme="telegram"] .archive-tag {
+  color: var(--tg-link);
+  background: var(--tg-background);
+  border: 1px solid var(--tg-borders);
+  border-radius: 999px;
+  font-family: inherit !important;
+  font-size: 0.875rem;
+  font-weight: 500;
+  padding: 0.25rem 0.75rem;
+}
+
+html[data-theme="telegram"] .archive-tag:hover {
+  color: var(--tg-text);
+  background: var(--tg-chat-hover);
+  opacity: 1;
+  text-decoration: none;
+  transform: none;
+}
+
+html[data-theme="telegram"] .archive-tag__count {
+  color: var(--tg-text-secondary);
+  opacity: 1;
+}
+
+html[data-theme="telegram"] .archive-year-link {
+  color: var(--tg-link);
+  font-family: inherit !important;
+  font-weight: 500;
+  opacity: 1;
+  text-decoration: none;
+}
+
+html[data-theme="telegram"] .archive-year-link:hover {
+  text-decoration: underline;
+}
+
+html[data-theme="telegram"] .archive-year__heading {
+  color: var(--tg-text) !important;
+  border-bottom: 1px solid var(--tg-borders);
+  font-family: inherit !important;
+  font-size: 1.5rem !important;
+  font-weight: 500 !important;
+}
+
+html[data-theme="telegram"] .archive-year__count {
+  color: var(--tg-text-secondary);
+  font-family: inherit !important;
+  font-size: 0.8125rem;
+  opacity: 1;
+}
+
+html[data-theme="telegram"] .archive-post {
+  border-bottom-color: var(--tg-borders) !important;
+}
+
+html[data-theme="telegram"] .archive-post__date {
+  color: var(--tg-text-secondary);
+  font-family: inherit !important;
+  font-size: 0.8125rem;
+  opacity: 1;
+}
+
+html[data-theme="telegram"] .archive-post__title {
+  color: var(--tg-link) !important;
+  font-family: inherit !important;
+  font-size: 1rem !important;
+  font-weight: 500 !important;
+  text-decoration: none !important;
+}
+
+html[data-theme="telegram"] .archive-post__title:hover {
+  text-decoration: underline !important;
+}
+
+html[data-theme="telegram"] .archive-post__meta {
+  color: var(--tg-text-secondary);
+  font-family: inherit !important;
+}
+
+html[data-theme="telegram"] .archive-post__words {
+  color: var(--tg-text-secondary);
+  opacity: 1;
+}
+
+html[data-theme="telegram"] .archive-post__tag {
+  color: var(--tg-link) !important;
+  font-family: inherit !important;
+  font-size: 0.8125rem;
+  opacity: 1;
+  text-decoration: none;
+}
+
+html[data-theme="telegram"] .archive-post__tag:hover {
+  text-decoration: underline;
+}
+
+/* Keep the whole archive inside one Telegram "island" card. */
+html[data-theme="telegram"] .archive {
+  padding: 1.25rem 1.25rem 2rem;
+  color: var(--tg-text);
+  background: var(--tg-background);
+  border-radius: var(--tg-radius-island);
+  box-shadow: var(--tg-shadow-island);
+}

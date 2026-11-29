@@ -299,37 +299,15 @@ export default function NavigationBar() {
                   About
                 </Link>
 
-                {/* Divider */}
-                <hr
-                  style={{
-                    margin: "0.25rem 1rem",
-                    border: "none",
-                    borderTop: `1px solid ${isDark ? "#444" : "#ddd"}`,
-                  }}
-                />
-
+                {/* Theme picker sits directly under About — no label row. */}
                 <div
                   className="mobile-menu__theme-row"
                   style={{
                     display: "flex",
                     alignItems: "center",
-                    justifyContent: "space-between",
-                    gap: "0.75rem",
-                    padding: "0.5rem 1.25rem 0.6rem",
+                    padding: "0.15rem 1.25rem 0.55rem",
                   }}
                 >
-                  <span
-                    className="mobile-menu__theme-label"
-                    style={{
-                      fontSize: "0.72rem",
-                      fontWeight: 600,
-                      letterSpacing: "0.08em",
-                      textTransform: "uppercase",
-                      color: isDark ? "#adb5bd" : "#6c757d",
-                    }}
-                  >
-                    Theme
-                  </span>
                   <ThemeSwitcher onSelect={handleLinkClick} />
                 </div>
               </div>
