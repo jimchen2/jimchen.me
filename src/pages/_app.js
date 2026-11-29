@@ -8,6 +8,7 @@ import "@/layout/themes/picker.css";
 import "@/layout/themes/brutalist.css";
 import "@/layout/themes/telegram.css";
 import "@/layout/themes/doomer.css";
+import "@/layout/themes/dnipro.css";
 import { ColorSchemeProvider } from "@/layout/theme";
 
 import MainLayout from "@/layout/MainLayout.js";
