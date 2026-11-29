@@ -1,10 +1,24 @@
 Vercel, (Domain/CDN) Cloudflare
 
-## CSS Rules
+## CSS and themes
 
-1. A link has the natural underline and color
-2. Instant State Changes, no hover, edges should be sharp,
-3. System typography only
+The original preference for natural link styling, instant state changes, sharp
+edges, and system typography is a design direction, not a rule for every theme.
+Themes can use their own link treatments, hover effects, transitions, rounded
+corners, and font stacks. Keep links recognizable and keyboard focus visible.
+Respect reduced-motion preferences when adding motion.
+
+- Theme overrides live in `src/layout/themes/`: shared picker styles in
+  `picker.css` and theme-specific styles in `brutalist.css`, `telegram.css`,
+  and `doomer.css`. Scope theme overrides under `html[data-theme="…"]` and
+  keep a theme's tokens and component overrides in its own file.
+- `src/pages/_app.js` imports these styles after Bootstrap, in cascade order;
+  preserve that order when reorganizing them. Light uses the site's base
+  styles; dark uses DarkReader plus the picker overrides in `picker.css`.
+- Component and page base styles remain with their components (including CSS
+  modules and embedded styles). Put new theme-specific overrides in the theme
+  files rather than scattering them through components. The theme selection
+  and persistence logic lives in `src/layout/theme.js`.
 
 ## Schema
 

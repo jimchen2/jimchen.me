@@ -1,0 +1,66 @@
+/* Small icon-only trigger + dropdown, like a normal site's theme picker. */
+.theme-menu {
+  position: relative;
+  display: inline-flex;
+}
+
+.theme-switcher-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #555;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.theme-switcher-btn:hover:not(:disabled) {
+  color: #111;
+  background-color: rgba(0, 0, 0, 0.06);
+}
+
+.theme-switcher-btn:focus-visible {
+  outline: 2px solid #315bff;
+  outline-offset: 1px;
+}
+
+/* Trigger stays subtly lit while its menu is open. */
+.theme-switcher-btn[aria-expanded="true"] {
+  color: #111;
+  background-color: rgba(0, 0, 0, 0.06);
+}
+
+.theme-switcher-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.theme-menu__item:hover:not(.is-active) {
+  background-color: rgba(0, 0, 0, 0.045) !important;
+}
+
+.theme-menu__item:focus-visible {
+  outline: 2px solid #315bff;
+  outline-offset: -2px;
+}
+
+html[data-theme="dark"] .theme-switcher-btn {
+  color: #adb5bd;
+}
+
+html[data-theme="dark"] .theme-switcher-btn:hover:not(:disabled),
+html[data-theme="dark"] .theme-switcher-btn[aria-expanded="true"] {
+  color: #f8f9fa;
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+html[data-theme="dark"] .theme-menu__item:hover:not(.is-active) {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+}
+
