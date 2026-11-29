@@ -6,7 +6,6 @@ import BlogLikeButton from "./bloglikebutton";
 import CodeBlock from "./codeBlock";
 import { generateStyles } from "./blogstylesHelper";
 import BlogViewCounter from "./blogViewCounter";
-import { DniproColophon } from "@/layout/themes/DniproKobzarPlaque";
 
 function calculateBlogPadding(windowWidth = null) {
   const getPaddingValues = (width) => {
@@ -143,7 +142,6 @@ function SingleBlog({ date, text, title, language, type, blogid, wordcount }) {
               <style>{styles}</style>
             </div>
             <BlogLikeButton blogid={blogid} />
-            <DniproColophon />
             <br />
           </div>
         </Col>

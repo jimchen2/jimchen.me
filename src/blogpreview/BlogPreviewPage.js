@@ -4,7 +4,6 @@ import { Container, Card, Row, Col } from "react-bootstrap";
 import Link from "next/link";
 import { useRouter } from "next/router";
 import { FaSearch } from "react-icons/fa";
-import { DniproMasthead } from "@/layout/themes/DniproKobzarPlaque";
 
 function PreviewCard(props) {
   const { searchTerm, date, blogid, previewimage, title, text, wordcount, tags } = props;
@@ -194,7 +193,6 @@ function BlogPreviewPage({ currentType, data, pagination, searchTerm }) {
         {/* --- MAIN BLOG CONTENT --- */}
         <Col xs={12}>
           <div style={{ maxWidth: "700px", margin: "0 auto" }}>
-            <DniproMasthead />
             <div className="blog-index__header mb-4 pb-2 border-bottom d-flex align-items-center flex-wrap gap-3 mt-4 mt-md-0">
               {displayTag && !isSearchPage && (
                 <div
