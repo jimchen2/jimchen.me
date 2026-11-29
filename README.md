@@ -10,9 +10,10 @@ Respect reduced-motion preferences when adding motion.
 
 - Theme overrides live in `src/layout/themes/`: shared picker styles in
   `picker.css` and theme-specific styles in `brutalist.css`, `telegram.css`,
-  `doomer.css`, and `dnipro.css`. Scope theme overrides under
-  `html[data-theme="…"]` and keep a theme's tokens and component overrides in
-  its own file.
+  `doomer.css`, and `dnipro.css` (with Dnipro's theme-scoped backdrop and
+  Kobzar literary plaques in `DniproCanvas.js` and `DniproKobzarPlaque.js`).
+  Scope theme overrides under `html[data-theme="…"]` and keep a theme's tokens
+  and component overrides in its own file.
 - `src/pages/_app.js` imports these styles after Bootstrap, in cascade order;
   preserve that order when reorganizing them. Light uses the site's base
   styles; dark uses DarkReader plus the picker overrides in `picker.css`.
