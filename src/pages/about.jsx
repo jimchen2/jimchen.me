@@ -1,6 +1,7 @@
 import React from "react";
 import { MapPin, Mail, Phone, ExternalLink, GraduationCap } from "lucide-react";
 import { FaGithub, FaLinkedin, FaYoutube, FaTiktok, FaInstagram, FaTelegram } from "react-icons/fa";
+import { DniproAboutRibbon } from "@/layout/themes/DniproKobzarPlaque";
 
 const links = {
   github: "https://github.com/jimchen2",
@@ -204,6 +205,7 @@ export default function App() {
       `}</style>
 
       <div className="page-container about-page">
+        <DniproAboutRibbon />
         <header>
           <h1 className="about-title">jim chen</h1>
           <br />
