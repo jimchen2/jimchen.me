@@ -1,0 +1,1130 @@
+/* ==========================================================================
+   DNIPRO — Storm night on the river
+   "Реве та стогне Дніпр широкий, / Сердитий вітер завива, / Додолу верби
+   гне високі, / Горами хвилю підійма." Shevchenko's third cockcrow: a
+   sleeping village, owls calling across the grove, the ash tree creaking,
+   and the pale moon drifting in and out of the clouds like a boat pitching
+   on a blue sea. Deep ink-blue storm, wave-ridge horizon, moonlit gold.
+   Scoped to this theme only.
+   ========================================================================== */
+
+html[data-theme="dnipro"] {
+  --dn-void: #050b14;
+  --dn-void-lift: #0a1120;
+  --dn-surface: #101a2e;
+  --dn-surface-raised: #17223a;
+  --dn-surface-deep: #090f1d;
+  --dn-surface-hover: #1e2a45;
+  --dn-text: #eae7d8;           /* moonlit parchment */
+  --dn-text-soft: #c2c8d6;      /* river mist */
+  --dn-muted: #8b96ad;          /* driving rain */
+  --dn-faint: #5d6880;          /* deep water */
+  --dn-line: rgba(234, 231, 216, 0.09);
+  --dn-line-strong: rgba(234, 231, 216, 0.16);
+  --dn-accent: #d8c987;         /* the pale moon */
+  --dn-accent-bright: #ecdfa6;
+  --dn-accent-deep: #b3a35f;
+  --dn-accent-wash: rgba(216, 201, 135, 0.12);
+  --dn-accent-wash-strong: rgba(216, 201, 135, 0.22);
+  --dn-accent-border: rgba(216, 201, 135, 0.32);
+  --dn-foam: #9fc7e8;           /* whitecaps / owl flash */
+  --dn-radius-sm: 8px;
+  --dn-radius-md: 14px;
+  --dn-radius-lg: 18px;
+  --dn-radius-pill: 999px;
+  --dn-shadow-soft: 0 10px 28px rgba(0, 0, 0, 0.42), 0 2px 6px rgba(0, 0, 0, 0.45);
+  --dn-shadow-lift: 0 18px 44px rgba(0, 0, 0, 0.55), 0 6px 14px rgba(0, 0, 0, 0.4);
+  --dn-shadow-moon: 0 0 24px rgba(236, 223, 166, 0.22);
+  --dn-font-display: Georgia, Cambria, "Times New Roman", ui-serif, serif;
+  --dn-font-body: "Inter", "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --dn-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+
+  /* Star field — a tileable SVG of a steppe night sky before the storm breaks. */
+  --dn-stars: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cg fill='%23e9edf6'%3E%3Ccircle cx='26' cy='38' r='1.3' fill-opacity='0.85'/%3E%3Ccircle cx='74' cy='17' r='0.9' fill-opacity='0.6'/%3E%3Ccircle cx='122' cy='61' r='1.1' fill-opacity='0.8'/%3E%3Ccircle cx='168' cy='29' r='0.8' fill-opacity='0.55'/%3E%3Ccircle cx='207' cy='73' r='1.2' fill-opacity='0.8'/%3E%3Ccircle cx='47' cy='102' r='0.8' fill-opacity='0.5'/%3E%3Ccircle cx='96' cy='129' r='1.4' fill-opacity='0.9'/%3E%3Ccircle cx='149' cy='96' r='0.9' fill-opacity='0.65'/%3E%3Ccircle cx='225' cy='133' r='1' fill-opacity='0.7'/%3E%3Ccircle cx='29' cy='168' r='1.2' fill-opacity='0.8'/%3E%3Ccircle cx='112' cy='179' r='0.8' fill-opacity='0.5'/%3E%3Ccircle cx='181' cy='153' r='1.3' fill-opacity='0.85'/%3E%3Ccircle cx='69' cy='215' r='0.9' fill-opacity='0.6'/%3E%3Ccircle cx='138' cy='223' r='1' fill-opacity='0.75'/%3E%3Ccircle cx='229' cy='212' r='0.8' fill-opacity='0.55'/%3E%3C/g%3E%3Cpath d='M162 112v11M156.5 117.5h11' stroke='%23e9edf6' stroke-opacity='0.75' stroke-width='1.1' fill='none'/%3E%3Cpath d='M58 51v8M54 55h8' stroke='%23e9edf6' stroke-opacity='0.6' stroke-width='1' fill='none'/%3E%3C/svg%3E");
+
+  /* The far bank of the Dnipro — mountainous wave-crests, two ridges. */
+  --dn-horizon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 180' preserveAspectRatio='none'%3E%3Cpath fill='%230d1626' d='M0 112 L58 78 L126 108 L203 60 L266 106 L340 84 L413 112 L478 56 L554 104 L628 80 L699 108 L773 62 L848 106 L918 86 L993 112 L1061 58 L1138 104 L1210 82 L1283 108 L1358 70 L1440 104 V180 H0 Z'/%3E%3Cpath fill='%23060b14' d='M0 140 L92 121 L178 143 L260 120 L352 145 L438 125 L532 146 L626 123 L718 146 L812 127 L903 148 L997 125 L1092 146 L1183 129 L1278 147 L1370 131 L1440 143 V180 H0 Z'/%3E%3C/svg%3E");
+
+  --bs-body-color: var(--dn-text);
+  --bs-body-bg: var(--dn-void);
+  --bs-border-color: var(--dn-line-strong);
+  --bs-primary: var(--dn-accent);
+  --bs-primary-rgb: 216, 201, 135;
+  --bs-link-color: var(--dn-accent-bright);
+  --bs-link-hover-color: var(--dn-accent-bright);
+  --bs-secondary-color: var(--dn-muted);
+  --bs-secondary-bg: var(--dn-surface-raised);
+  --bs-tertiary-bg: var(--dn-surface);
+  --bs-emphasis-color: var(--dn-text);
+  --bs-card-bg: var(--dn-surface);
+  --bs-card-color: var(--dn-text);
+  color-scheme: dark;
+}
+
+/* ── Base canvas & type ─────────────────────────────────────────────────── */
+
+html[data-theme="dnipro"] body {
+  color: var(--dn-text);
+  background-color: var(--dn-void);
+  background-image:
+    var(--dn-horizon),
+    var(--dn-stars),
+    radial-gradient(circle at 76% 13%, rgba(240, 231, 192, 0.9) 0 26px, rgba(240, 231, 192, 0.28) 27px 52px, rgba(240, 231, 192, 0.06) 53px 160px, transparent 280px),
+    radial-gradient(ellipse at 16% -12%, rgba(46, 66, 102, 0.55), transparent 58%),
+    radial-gradient(ellipse at 88% 30%, rgba(24, 36, 62, 0.5), transparent 55%),
+    radial-gradient(ellipse at 50% 115%, rgba(13, 22, 38, 0.9), transparent 62%),
+    repeating-linear-gradient(100deg, transparent 0 13px, rgba(190, 210, 235, 0.05) 13px 14px, transparent 14px 31px),
+    repeating-linear-gradient(97deg, transparent 0 29px, rgba(190, 210, 235, 0.035) 29px 30px, transparent 30px 57px),
+    linear-gradient(180deg, #0b1322 0%, #060c17 52%, #03060d 100%);
+  background-size: 100% 170px, 240px 240px, auto, auto, auto, auto, auto, auto, auto;
+  background-position: left bottom, left top, auto, auto, auto, auto, auto, auto, auto;
+  background-repeat: no-repeat, repeat, no-repeat, no-repeat, no-repeat, no-repeat, repeat, repeat, no-repeat;
+  background-attachment: fixed;
+  font-family: var(--dn-font-body) !important;
+  font-size: 16px;
+  line-height: 1.66;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Lightning — the sky splits open every so often, once, twice, then nothing. */
+html[data-theme="dnipro"] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0;
+  background:
+    radial-gradient(ellipse 130% 62% at 16% -12%, rgba(206, 224, 250, 0.6), rgba(206, 224, 250, 0.14) 46%, transparent 72%),
+    radial-gradient(ellipse 90% 45% at 84% -12%, rgba(206, 224, 250, 0.4), transparent 62%);
+  mix-blend-mode: screen;
+  animation: dn-flash 11s infinite;
+}
+
+@keyframes dn-flash {
+  0%, 90.9%, 93.9%, 96.3%, 100% { opacity: 0; }
+  91.6% { opacity: 0.62; }
+  92.4% { opacity: 0.16; }
+  93.1% { opacity: 0.45; }
+  94.8% { opacity: 0; }
+}
+
+/* Vignette — the far bank swallows the light. */
+html[data-theme="dnipro"] body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9998;
+  background: radial-gradient(ellipse at center, transparent 58%, rgba(2, 4, 9, 0.42) 100%);
+}
+
+html[data-theme="dnipro"] ::selection {
+  color: #10131c;
+  background: var(--dn-accent-bright);
+}
+
+html[data-theme="dnipro"] :focus-visible {
+  outline: 2px solid var(--dn-accent-bright);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+html[data-theme="dnipro"] a {
+  color: var(--dn-accent-bright);
+  text-decoration: underline;
+  text-decoration-color: rgba(236, 223, 166, 0.4);
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+  transition: color 0.18s ease, text-decoration-color 0.18s ease, opacity 0.18s ease;
+}
+
+html[data-theme="dnipro"] a:hover {
+  color: var(--dn-accent-bright);
+  text-decoration-color: rgba(236, 223, 166, 0.92);
+}
+
+html[data-theme="dnipro"] hr {
+  border: 0;
+  border-top: 1px solid var(--dn-line) !important;
+  opacity: 1;
+}
+
+html[data-theme="dnipro"] h1,
+html[data-theme="dnipro"] h2,
+html[data-theme="dnipro"] h3,
+html[data-theme="dnipro"] h4,
+html[data-theme="dnipro"] h5,
+html[data-theme="dnipro"] h6,
+html[data-theme="dnipro"] .card-title {
+  color: var(--dn-text);
+  letter-spacing: -0.015em;
+}
+
+/* Search highlight — was harsh yellow inline. Now moonlight through cloud. */
+html[data-theme="dnipro"] span[style*="background-color: yellow"],
+html[data-theme="dnipro"] span[style*="background-color:yellow"],
+html[data-theme="dnipro"] mark {
+  background: var(--dn-accent-wash-strong) !important;
+  color: var(--dn-text) !important;
+  padding: 0.05em 0.22em !important;
+  border-radius: 4px !important;
+  box-decoration-break: clone;
+}
+
+/* ── Navigation ─────────────────────────────────────────────────────────── */
+
+html[data-theme="dnipro"] .site-nav {
+  color: var(--dn-text) !important;
+  background: rgba(7, 12, 22, 0.82) !important;
+  backdrop-filter: blur(16px) saturate(1.15);
+  -webkit-backdrop-filter: blur(16px) saturate(1.15);
+  border-bottom: 1px solid var(--dn-line) !important;
+  box-shadow: 0 1px 0 rgba(236, 223, 166, 0.05) inset, 0 10px 28px rgba(0, 0, 0, 0.5) !important;
+}
+
+html[data-theme="dnipro"] .site-brand {
+  color: var(--dn-text) !important;
+  font-family: var(--dn-font-display) !important;
+  font-style: italic;
+  font-weight: 600 !important;
+  letter-spacing: -0.01em;
+  text-decoration: none !important;
+  transition: color 0.2s ease, text-shadow 0.2s ease !important;
+}
+
+html[data-theme="dnipro"] .site-brand:hover {
+  color: var(--dn-accent-bright) !important;
+  text-shadow: var(--dn-shadow-moon);
+  opacity: 1;
+}
+
+html[data-theme="dnipro"] .site-nav-link {
+  color: var(--dn-muted) !important;
+  font-size: 0.92rem !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.01em;
+  text-decoration: none !important;
+  transition: color 0.18s ease !important;
+}
+
+html[data-theme="dnipro"] .site-nav-link:hover {
+  color: var(--dn-text) !important;
+}
+
+html[data-theme="dnipro"] .theme-switcher-btn {
+  color: var(--dn-muted) !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  border-radius: var(--dn-radius-pill) !important;
+  width: 2rem !important;
+  height: 2rem !important;
+  transition: color 0.18s ease, background 0.18s ease, border-color 0.18s ease, transform 0.18s ease !important;
+}
+
+html[data-theme="dnipro"] .theme-switcher-btn:hover:not(:disabled),
+html[data-theme="dnipro"] .theme-switcher-btn[aria-expanded="true"] {
+  color: var(--dn-accent-bright) !important;
+  background: var(--dn-accent-wash) !important;
+  border-color: var(--dn-accent-border) !important;
+}
+
+html[data-theme="dnipro"] .theme-switcher-btn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+html[data-theme="dnipro"] .theme-menu__panel {
+  background: var(--dn-surface) !important;
+  border: 1px solid var(--dn-line-strong) !important;
+  border-radius: var(--dn-radius-md) !important;
+  box-shadow: var(--dn-shadow-lift) !important;
+  backdrop-filter: blur(12px);
+  padding: 6px !important;
+}
+
+html[data-theme="dnipro"] .theme-menu__item {
+  color: var(--dn-text) !important;
+  background: transparent !important;
+  border-radius: var(--dn-radius-sm) !important;
+  font-size: 0.875rem !important;
+  font-weight: 500 !important;
+  transition: background 0.15s ease, color 0.15s ease !important;
+}
+
+html[data-theme="dnipro"] .theme-menu__item:hover:not(.is-active) {
+  color: var(--dn-text) !important;
+  background: rgba(234, 231, 216, 0.06) !important;
+}
+
+html[data-theme="dnipro"] .theme-menu__item.is-active {
+  color: var(--dn-accent-bright) !important;
+  background: var(--dn-accent-wash) !important;
+}
+
+html[data-theme="dnipro"] .mobile-menu {
+  background: var(--dn-surface) !important;
+  border: 1px solid var(--dn-line-strong) !important;
+  border-radius: var(--dn-radius-lg) !important;
+  box-shadow: var(--dn-shadow-lift) !important;
+  overflow: hidden;
+}
+
+html[data-theme="dnipro"] .mobile-menu a {
+  color: var(--dn-text) !important;
+}
+
+html[data-theme="dnipro"] .mobile-menu__theme-label {
+  color: var(--dn-muted) !important;
+  font-family: var(--dn-font-mono) !important;
+  font-size: 0.7rem !important;
+  letter-spacing: 0.08em;
+}
+
+/* ── Blog index ─────────────────────────────────────────────────────────── */
+
+html[data-theme="dnipro"] .blog-index__header {
+  color: var(--dn-text);
+  border-bottom: 1px solid var(--dn-line) !important;
+  padding-bottom: 0.85rem !important;
+}
+
+html[data-theme="dnipro"] .blog-index__tag {
+  color: var(--dn-muted);
+  font-family: var(--dn-font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+html[data-theme="dnipro"] .blog-index__tag span {
+  color: var(--dn-accent-bright) !important;
+  background: var(--dn-accent-wash);
+  border: 1px solid var(--dn-accent-border);
+  padding: 0.15em 0.45em;
+  border-radius: var(--dn-radius-pill);
+  text-decoration: none !important;
+  font-weight: 600;
+}
+
+html[data-theme="dnipro"] .blog-index__empty {
+  color: var(--dn-muted);
+  font-family: var(--dn-font-display) !important;
+  font-style: italic;
+}
+
+html[data-theme="dnipro"] .search-input {
+  color: var(--dn-text) !important;
+  background: var(--dn-surface-deep) !important;
+  border: 1px solid var(--dn-line-strong) !important;
+  border-right: 0 !important;
+  border-radius: var(--dn-radius-pill) 0 0 var(--dn-radius-pill) !important;
+  box-shadow: none !important;
+  font-family: var(--dn-font-body) !important;
+  transition: border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease !important;
+}
+
+html[data-theme="dnipro"] .search-input::placeholder {
+  color: var(--dn-faint);
+}
+
+html[data-theme="dnipro"] .search-input:focus {
+  outline: none !important;
+  background: var(--dn-surface) !important;
+  border-color: var(--dn-accent-border) !important;
+  box-shadow: 0 0 0 3px var(--dn-accent-wash) !important;
+}
+
+html[data-theme="dnipro"] .search-button {
+  color: var(--dn-muted) !important;
+  background: var(--dn-surface) !important;
+  border: 1px solid var(--dn-line-strong) !important;
+  border-left: 0 !important;
+  border-radius: 0 var(--dn-radius-pill) var(--dn-radius-pill) 0 !important;
+  transition: color 0.18s ease, background 0.18s ease, border-color 0.18s ease !important;
+}
+
+html[data-theme="dnipro"] .search-button:hover {
+  color: var(--dn-accent-bright) !important;
+  background: var(--dn-surface-raised) !important;
+}
+
+html[data-theme="dnipro"] .search-button svg {
+  color: currentColor !important;
+  fill: none !important;
+  transition: color 0.18s ease;
+}
+
+/* ── Post cards ─────────────────────────────────────────────────────────── */
+
+html[data-theme="dnipro"] .post-card {
+  color: var(--dn-text);
+  background: linear-gradient(165deg, var(--dn-surface-raised) 0%, var(--dn-surface) 34%) !important;
+  border: 1px solid var(--dn-line) !important;
+  border-radius: var(--dn-radius-lg) !important;
+  box-shadow: var(--dn-shadow-soft) !important;
+  overflow: hidden;
+  position: relative;
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease !important;
+}
+
+/* Moon path on the water — a pale hairline where the light lands. */
+html[data-theme="dnipro"] .post-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(236, 223, 166, 0.6), transparent);
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+html[data-theme="dnipro"] .post-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--dn-line-strong) !important;
+  box-shadow: var(--dn-shadow-lift) !important;
+}
+
+html[data-theme="dnipro"] .post-card__image {
+  border-left: 1px solid var(--dn-line);
+  filter: grayscale(0.5) brightness(0.82) contrast(1.04);
+  transition: filter 0.45s ease, transform 0.5s ease !important;
+}
+
+html[data-theme="dnipro"] .post-card:hover .post-card__image {
+  filter: grayscale(0.1) brightness(1) contrast(1);
+}
+
+html[data-theme="dnipro"] .post-card__body {
+  color: var(--dn-text);
+  padding: 1.35rem 1.4rem !important;
+}
+
+html[data-theme="dnipro"] .post-card__meta {
+  color: var(--dn-faint) !important;
+  font-family: var(--dn-font-mono) !important;
+  font-size: 0.7rem !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+html[data-theme="dnipro"] .post-card__title {
+  color: var(--dn-text) !important;
+  font-family: var(--dn-font-display) !important;
+  font-weight: 600 !important;
+  font-size: clamp(1.25rem, 2vw, 1.55rem) !important;
+  line-height: 1.22 !important;
+  letter-spacing: -0.02em;
+  text-decoration: none !important;
+  text-underline-offset: 0.16em;
+  transition: color 0.18s ease !important;
+  display: inline;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 0 1px;
+}
+
+html[data-theme="dnipro"] .post-card__title:hover {
+  color: var(--dn-accent-bright) !important;
+  background-size: 100% 1px;
+}
+
+html[data-theme="dnipro"] .post-card__excerpt {
+  color: var(--dn-text-soft) !important;
+  font-family: var(--dn-font-body) !important;
+  font-style: normal !important;
+  font-size: 0.95rem !important;
+  line-height: 1.65 !important;
+  overflow-wrap: break-word !important;
+  word-break: normal !important;
+}
+
+html[data-theme="dnipro"] .post-card__tags {
+  border-top: 1px solid var(--dn-line) !important;
+  padding-top: 0.85rem !important;
+  margin-top: 1rem !important;
+}
+
+html[data-theme="dnipro"] .post-card__tag {
+  color: var(--dn-muted) !important;
+  background: rgba(234, 231, 216, 0.05) !important;
+  border: 1px solid var(--dn-line) !important;
+  border-radius: var(--dn-radius-pill) !important;
+  font-family: var(--dn-font-mono) !important;
+  font-size: 0.72rem !important;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  padding: 0.2rem 0.55rem !important;
+  text-decoration: none !important;
+  transition: color 0.16s ease, background 0.16s ease, border-color 0.16s ease !important;
+}
+
+html[data-theme="dnipro"] .post-card__tag:hover {
+  color: var(--dn-accent-bright) !important;
+  background: var(--dn-accent-wash) !important;
+  border-color: var(--dn-accent-border) !important;
+}
+
+@media (max-width: 767.98px) {
+  html[data-theme="dnipro"] .post-card__image {
+    border-left: 0;
+    border-bottom: 1px solid var(--dn-line);
+    border-radius: 0 !important;
+  }
+  html[data-theme="dnipro"] .post-card__body {
+    padding: 1.15rem !important;
+  }
+}
+
+/* ── Buttons, forms, pagination and comment cards ───────────────────────── */
+
+html[data-theme="dnipro"] .btn {
+  color: var(--dn-text) !important;
+  background: var(--dn-surface-raised) !important;
+  border: 1px solid var(--dn-line-strong) !important;
+  border-radius: var(--dn-radius-pill) !important;
+  box-shadow: none !important;
+  font-family: var(--dn-font-body) !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.01em;
+  padding: 0.5rem 1rem !important;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.12s ease, box-shadow 0.18s ease !important;
+}
+
+html[data-theme="dnipro"] .btn:hover:not(:disabled) {
+  color: var(--dn-text) !important;
+  background: var(--dn-surface-hover) !important;
+  border-color: rgba(234, 231, 216, 0.2) !important;
+  transform: translateY(-1px);
+}
+
+html[data-theme="dnipro"] .btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
+}
+
+html[data-theme="dnipro"] .btn-primary {
+  color: #14171f !important;
+  background: var(--dn-accent) !important;
+  border-color: var(--dn-accent) !important;
+  font-weight: 650 !important;
+  box-shadow: 0 2px 12px rgba(216, 201, 135, 0.28) !important;
+}
+
+html[data-theme="dnipro"] .btn-primary:hover:not(:disabled),
+html[data-theme="dnipro"] .btn-primary:active:not(:disabled) {
+  color: #14171f !important;
+  background: var(--dn-accent-bright) !important;
+  border-color: var(--dn-accent-bright) !important;
+  box-shadow: 0 4px 18px rgba(216, 201, 135, 0.38) !important;
+}
+
+html[data-theme="dnipro"] .btn-outline-primary,
+html[data-theme="dnipro"] .btn-light {
+  color: var(--dn-accent-bright) !important;
+  background: transparent !important;
+  border: 1px solid var(--dn-accent-border) !important;
+}
+
+html[data-theme="dnipro"] .btn-outline-primary:hover:not(:disabled),
+html[data-theme="dnipro"] .btn-light:hover:not(:disabled) {
+  color: var(--dn-accent-bright) !important;
+  background: var(--dn-accent-wash) !important;
+  border-color: var(--dn-accent-border) !important;
+}
+
+html[data-theme="dnipro"] .btn-sm {
+  padding: 0.35rem 0.75rem !important;
+  font-size: 0.82rem !important;
+}
+
+html[data-theme="dnipro"] .form-control {
+  color: var(--dn-text) !important;
+  background: var(--dn-surface-deep) !important;
+  border: 1px solid var(--dn-line-strong) !important;
+  border-radius: var(--dn-radius-md) !important;
+  box-shadow: none !important;
+  font-family: var(--dn-font-body) !important;
+  transition: border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease !important;
+}
+
+html[data-theme="dnipro"] .form-control::placeholder {
+  color: var(--dn-faint);
+}
+
+html[data-theme="dnipro"] .form-control:focus {
+  color: var(--dn-text) !important;
+  background: var(--dn-surface) !important;
+  border-color: var(--dn-accent-border) !important;
+  box-shadow: 0 0 0 3px var(--dn-accent-wash) !important;
+}
+
+html[data-theme="dnipro"] .form-label {
+  color: var(--dn-muted) !important;
+  font-family: var(--dn-font-mono) !important;
+  font-size: 0.75rem !important;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+html[data-theme="dnipro"] .card {
+  color: var(--dn-text);
+  background: var(--dn-surface) !important;
+  border: 1px solid var(--dn-line) !important;
+  border-radius: var(--dn-radius-lg) !important;
+  box-shadow: var(--dn-shadow-soft) !important;
+  overflow: hidden;
+}
+
+html[data-theme="dnipro"] .card-header {
+  color: var(--dn-text) !important;
+  background: rgba(234, 231, 216, 0.04) !important;
+  border-bottom: 1px solid var(--dn-line) !important;
+  font-weight: 600;
+}
+
+html[data-theme="dnipro"] .card-title,
+html[data-theme="dnipro"] .card-text {
+  color: var(--dn-text);
+}
+
+html[data-theme="dnipro"] .card-subtitle,
+html[data-theme="dnipro"] .text-muted {
+  color: var(--dn-muted) !important;
+}
+
+html[data-theme="dnipro"] .pagination {
+  gap: 0.4rem;
+}
+
+html[data-theme="dnipro"] .page-link {
+  color: var(--dn-muted) !important;
+  background: var(--dn-surface) !important;
+  border: 1px solid var(--dn-line) !important;
+  border-radius: var(--dn-radius-pill) !important;
+  font-weight: 500;
+  min-width: 2.4rem;
+  text-align: center;
+  transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease !important;
+}
+
+html[data-theme="dnipro"] .page-link:hover {
+  color: var(--dn-text) !important;
+  background: var(--dn-surface-raised) !important;
+  border-color: var(--dn-line-strong) !important;
+}
+
+html[data-theme="dnipro"] .page-item.active .page-link {
+  color: #14171f !important;
+  background: var(--dn-accent) !important;
+  border-color: var(--dn-accent) !important;
+  box-shadow: 0 2px 12px rgba(216, 201, 135, 0.32);
+}
+
+html[data-theme="dnipro"] .page-item.disabled .page-link {
+  color: var(--dn-faint) !important;
+  background: transparent !important;
+  border-color: var(--dn-line) !important;
+  opacity: 0.6;
+}
+
+/* ── Single post ────────────────────────────────────────────────────────── */
+
+html[data-theme="dnipro"] .blog-meta {
+  color: var(--dn-faint) !important;
+  font-family: var(--dn-font-mono) !important;
+  font-size: 0.72rem !important;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+html[data-theme="dnipro"] .blog-tag {
+  color: var(--dn-muted) !important;
+  background: rgba(234, 231, 216, 0.05) !important;
+  border: 1px solid var(--dn-line) !important;
+  border-radius: var(--dn-radius-pill) !important;
+  font-family: var(--dn-font-mono) !important;
+  font-size: 0.72rem !important;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  padding: 0.18rem 0.5rem !important;
+  text-decoration: none !important;
+  transition: color 0.16s ease, background 0.16s ease, border-color 0.16s ease !important;
+}
+
+html[data-theme="dnipro"] .blog-tag:hover {
+  color: var(--dn-accent-bright) !important;
+  background: var(--dn-accent-wash) !important;
+  border-color: var(--dn-accent-border) !important;
+}
+
+html[data-theme="dnipro"] .blog-title {
+  color: var(--dn-text) !important;
+  font-family: var(--dn-font-display) !important;
+  font-style: italic;
+  font-weight: 650 !important;
+  letter-spacing: -0.025em;
+  line-height: 1.1 !important;
+  text-wrap: balance;
+}
+
+html[data-theme="dnipro"] .blog-content {
+  color: var(--dn-text) !important;
+  background: var(--dn-surface) !important;
+  border: 1px solid var(--dn-line) !important;
+  border-radius: var(--dn-radius-lg) !important;
+  box-shadow: var(--dn-shadow-soft) !important;
+  font-family: var(--dn-font-body) !important;
+  font-size: 1rem !important;
+  line-height: 1.78 !important;
+  padding: clamp(1.25rem, 3vw, 2.15rem) !important;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Inner hairline — moonlight skimming the crest of a wave. */
+html[data-theme="dnipro"] .blog-content::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(234, 231, 216, 0.09), transparent);
+  pointer-events: none;
+}
+
+html[data-theme="dnipro"] .blog-content h1,
+html[data-theme="dnipro"] .blog-content h2,
+html[data-theme="dnipro"] .blog-content h3,
+html[data-theme="dnipro"] .blog-content h4,
+html[data-theme="dnipro"] .blog-content h5,
+html[data-theme="dnipro"] .blog-content h6 {
+  color: var(--dn-text) !important;
+  font-family: var(--dn-font-display) !important;
+  font-weight: 650 !important;
+  letter-spacing: -0.02em;
+  line-height: 1.25 !important;
+  text-wrap: balance;
+}
+
+html[data-theme="dnipro"] .blog-content h1 {
+  font-size: clamp(1.7rem, 3vw, 2.1rem) !important;
+}
+
+html[data-theme="dnipro"] .blog-content h2 {
+  font-size: clamp(1.35rem, 2.4vw, 1.6rem) !important;
+  margin-top: 2.2em !important;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--dn-line);
+}
+
+html[data-theme="dnipro"] .blog-content h3 {
+  font-size: clamp(1.15rem, 2vw, 1.3rem) !important;
+  margin-top: 1.8em !important;
+}
+
+html[data-theme="dnipro"] .blog-content h3,
+html[data-theme="dnipro"] .blog-content h4 {
+  color: #e3d6a4 !important;
+}
+
+html[data-theme="dnipro"] .blog-content p,
+html[data-theme="dnipro"] .blog-content li {
+  color: var(--dn-text-soft) !important;
+  font-family: var(--dn-font-body) !important;
+  font-size: 1rem !important;
+  line-height: 1.82 !important;
+}
+
+html[data-theme="dnipro"] .blog-content strong {
+  color: var(--dn-text) !important;
+  font-weight: 650;
+}
+
+html[data-theme="dnipro"] .blog-content blockquote {
+  color: var(--dn-text-soft) !important;
+  background: var(--dn-accent-wash) !important;
+  border: 1px solid var(--dn-accent-border) !important;
+  border-left: 3px solid var(--dn-accent) !important;
+  border-radius: 0 var(--dn-radius-md) var(--dn-radius-md) 0 !important;
+  font-family: var(--dn-font-display) !important;
+  font-style: italic !important;
+  margin: 1.6rem 0 !important;
+  padding: 1rem 1.2rem !important;
+}
+
+html[data-theme="dnipro"] .blog-content blockquote p {
+  color: var(--dn-text-soft) !important;
+  margin-bottom: 0 !important;
+  font-family: var(--dn-font-display) !important;
+}
+
+html[data-theme="dnipro"] .blog-content code {
+  color: var(--dn-accent-bright) !important;
+  background: rgba(234, 231, 216, 0.07) !important;
+  border: 1px solid var(--dn-line) !important;
+  border-radius: 6px !important;
+  font-family: var(--dn-font-mono) !important;
+  font-size: 0.88em !important;
+  padding: 0.12em 0.38em !important;
+}
+
+html[data-theme="dnipro"] .blog-content pre,
+html[data-theme="dnipro"] .code-block pre {
+  color: var(--dn-text-soft) !important;
+  background: #060c17 !important;
+  border: 1px solid var(--dn-line-strong) !important;
+  border-radius: var(--dn-radius-md) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03) !important;
+  font-family: var(--dn-font-mono) !important;
+  font-size: 0.88rem !important;
+  line-height: 1.65 !important;
+  padding: 1.1rem 1.25rem !important;
+  overflow-x: auto;
+}
+
+html[data-theme="dnipro"] .blog-content pre code,
+html[data-theme="dnipro"] .code-block pre code {
+  color: inherit !important;
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+  font-size: inherit !important;
+}
+
+html[data-theme="dnipro"] .copy-button {
+  color: var(--dn-muted) !important;
+  background: var(--dn-surface-raised) !important;
+  border: 1px solid var(--dn-line-strong) !important;
+  border-radius: var(--dn-radius-pill) !important;
+  font-family: var(--dn-font-mono) !important;
+  font-size: 0.72rem !important;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.32rem 0.6rem !important;
+  transition: color 0.16s ease, background 0.16s ease, border-color 0.16s ease !important;
+}
+
+html[data-theme="dnipro"] .copy-button:hover {
+  color: var(--dn-text) !important;
+  background: var(--dn-surface-hover) !important;
+  border-color: var(--dn-line-strong) !important;
+}
+
+html[data-theme="dnipro"] .copied-notification {
+  color: #14171f !important;
+  background: var(--dn-accent) !important;
+  border: 0 !important;
+  border-radius: var(--dn-radius-pill) !important;
+  font-family: var(--dn-font-mono) !important;
+  font-size: 0.72rem !important;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  padding: 0.32rem 0.6rem !important;
+  box-shadow: 0 4px 14px rgba(216, 201, 135, 0.3);
+}
+
+html[data-theme="dnipro"] .blog-content img,
+html[data-theme="dnipro"] .blog-content video,
+html[data-theme="dnipro"] .blog-content iframe {
+  border: 1px solid var(--dn-line) !important;
+  border-radius: var(--dn-radius-md) !important;
+  box-shadow: var(--dn-shadow-soft);
+  filter: saturate(0.88) brightness(0.92) hue-rotate(8deg);
+  transition: filter 0.35s ease;
+}
+
+html[data-theme="dnipro"] .blog-content img:hover,
+html[data-theme="dnipro"] .blog-content video:hover {
+  filter: saturate(1) brightness(1) hue-rotate(0deg);
+}
+
+html[data-theme="dnipro"] .blog-content table {
+  color: var(--dn-text);
+  background: var(--dn-surface-deep);
+  border: 1px solid var(--dn-line) !important;
+  border-radius: var(--dn-radius-md) !important;
+  overflow: hidden;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+html[data-theme="dnipro"] .blog-content table th {
+  color: var(--dn-text) !important;
+  background: rgba(234, 231, 216, 0.06) !important;
+  font-family: var(--dn-font-mono) !important;
+  font-size: 0.75rem;
+  font-weight: 650;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+html[data-theme="dnipro"] .blog-content table th,
+html[data-theme="dnipro"] .blog-content table td {
+  border: 1px solid var(--dn-line) !important;
+}
+
+html[data-theme="dnipro"] .blog-content details {
+  color: var(--dn-text-soft) !important;
+  background: var(--dn-surface-raised) !important;
+  border: 1px solid var(--dn-line) !important;
+  border-radius: var(--dn-radius-md) !important;
+  padding: 0.9rem 1.1rem !important;
+}
+
+html[data-theme="dnipro"] .blog-content details summary {
+  color: var(--dn-text) !important;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+html[data-theme="dnipro"] .blog-content a {
+  color: var(--dn-accent-bright) !important;
+  text-decoration: underline;
+  text-decoration-color: rgba(236, 223, 166, 0.4);
+}
+
+html[data-theme="dnipro"] .blog-content a:hover {
+  text-decoration-color: rgba(236, 223, 166, 0.95);
+}
+
+/* ── Table of contents ──────────────────────────────────────────────────── */
+
+html[data-theme="dnipro"] .accordion .card {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+html[data-theme="dnipro"] .accordion .card-header.toc-toggle {
+  color: var(--dn-muted) !important;
+  background: var(--dn-surface) !important;
+  border: 1px solid var(--dn-line) !important;
+  border-radius: var(--dn-radius-md) !important;
+  font-family: var(--dn-font-body) !important;
+  font-size: 0.84rem !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.01em;
+  line-height: 1.35 !important;
+  margin-bottom: 6px !important;
+  transition: color 0.16s ease, background 0.16s ease, border-color 0.16s ease, transform 0.12s ease !important;
+}
+
+html[data-theme="dnipro"] .accordion .card-header.toc-toggle:hover {
+  color: var(--dn-text) !important;
+  background: var(--dn-surface-raised) !important;
+  border-color: var(--dn-line-strong) !important;
+}
+
+html[data-theme="dnipro"] .accordion .card-header.toc-toggle.is-active {
+  color: var(--dn-accent-bright) !important;
+  background: var(--dn-accent-wash) !important;
+  border-color: var(--dn-accent-border) !important;
+  box-shadow: 0 0 0 3px var(--dn-accent-wash);
+}
+
+html[data-theme="dnipro"] .accordion .card-body {
+  color: var(--dn-muted) !important;
+  background: var(--dn-surface) !important;
+  border: 1px solid var(--dn-line) !important;
+  border-top: 0 !important;
+  border-radius: 0 0 var(--dn-radius-md) var(--dn-radius-md) !important;
+  font-size: 0.84rem !important;
+  line-height: 1.5;
+  margin-top: -6px;
+  padding-top: 0.6rem !important;
+}
+
+html[data-theme="dnipro"] .accordion .hover\:bg-gray-100:hover {
+  color: var(--dn-text) !important;
+  background: rgba(234, 231, 216, 0.06) !important;
+  border-radius: var(--dn-radius-sm);
+}
+
+html[data-theme="dnipro"] .hash-link {
+  color: var(--dn-faint) !important;
+  text-decoration: none !important;
+  transition: color 0.16s ease;
+}
+
+html[data-theme="dnipro"] .hash-link:hover {
+  color: var(--dn-accent-bright) !important;
+}
+
+/* ── About page ─────────────────────────────────────────────────────────── */
+
+html[data-theme="dnipro"] .page-container {
+  color: var(--dn-text);
+  background: var(--dn-surface) !important;
+  border: 1px solid var(--dn-line) !important;
+  border-radius: var(--dn-radius-lg) !important;
+  box-shadow: var(--dn-shadow-soft) !important;
+  position: relative;
+  overflow: hidden;
+}
+
+html[data-theme="dnipro"] .page-container::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--dn-accent), transparent);
+  opacity: 0.9;
+}
+
+html[data-theme="dnipro"] .about-title {
+  color: var(--dn-text) !important;
+  font-family: var(--dn-font-display) !important;
+  font-style: italic;
+  font-weight: 700 !important;
+  letter-spacing: -0.04em;
+  line-height: 0.95 !important;
+}
+
+html[data-theme="dnipro"] .bio {
+  color: var(--dn-text-soft) !important;
+  font-family: var(--dn-font-body) !important;
+  font-size: 1.05rem !important;
+  font-weight: 500 !important;
+  line-height: 1.6 !important;
+  border-left: 2px solid var(--dn-accent) !important;
+  padding-left: 1rem !important;
+  opacity: 1 !important;
+}
+
+html[data-theme="dnipro"] .section-title {
+  color: var(--dn-faint) !important;
+  font-family: var(--dn-font-mono) !important;
+  font-size: 0.72rem !important;
+  font-weight: 650 !important;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 1 !important;
+}
+
+html[data-theme="dnipro"] .meta-grid {
+  background: var(--dn-surface-deep) !important;
+  border: 1px solid var(--dn-line) !important;
+  border-radius: var(--dn-radius-md) !important;
+}
+
+html[data-theme="dnipro"] .social-chip {
+  color: var(--dn-text) !important;
+  background: var(--dn-surface-raised) !important;
+  border: 1px solid var(--dn-line) !important;
+  border-radius: var(--dn-radius-pill) !important;
+  box-shadow: none !important;
+  font-family: var(--dn-font-body) !important;
+  font-size: 0.88rem !important;
+  font-weight: 500 !important;
+  text-decoration: none !important;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease !important;
+}
+
+html[data-theme="dnipro"] .social-chip:hover {
+  color: var(--dn-accent-bright) !important;
+  background: var(--dn-surface-hover) !important;
+  border-color: var(--dn-accent-border) !important;
+  transform: translateY(-1px);
+}
+
+/* The ash tree creaking — lists marker drawn as a small wave crest. */
+html[data-theme="dnipro"] .blog-list li::before {
+  color: var(--dn-accent);
+  content: "≈";
+  font-family: var(--dn-font-mono);
+  font-weight: 500;
+}
+
+html[data-theme="dnipro"] .blog-list a {
+  color: var(--dn-accent-bright) !important;
+  text-decoration: underline;
+  text-decoration-color: rgba(236, 223, 166, 0.35) !important;
+  transition: text-decoration-color 0.18s ease;
+}
+
+html[data-theme="dnipro"] .blog-list a:hover {
+  text-decoration-color: rgba(236, 223, 166, 0.95) !important;
+}
+
+html[data-theme="dnipro"] .gallery-item {
+  border: 1px solid var(--dn-line) !important;
+  border-radius: var(--dn-radius-lg) !important;
+  box-shadow: var(--dn-shadow-soft) !important;
+  overflow: hidden;
+}
+
+html[data-theme="dnipro"] .gallery-item img {
+  filter: grayscale(0.35) brightness(0.85) contrast(1.03);
+  transition: filter 0.45s ease, transform 0.5s ease !important;
+}
+
+html[data-theme="dnipro"] .gallery-item:hover img {
+  filter: grayscale(0) brightness(1) contrast(1);
+  transform: scale(1.015);
+}
+
+/* ── Inline overrides for hardcoded light styles ─────────────────────────── */
+
+html[data-theme="dnipro"] .blog-index [style*="color: blue"],
+html[data-theme="dnipro"] .post-card [style*="color: blue"],
+html[data-theme="dnipro"] [style*="color:blue"] {
+  color: var(--dn-accent-bright) !important;
+}
+
+/* ── Scrollbars ─────────────────────────────────────────────────────────── */
+
+html[data-theme="dnipro"] .blog-content,
+html[data-theme="dnipro"] .modal-body {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(216, 201, 135, 0.22) transparent;
+}
+
+html[data-theme="dnipro"] .blog-content::-webkit-scrollbar,
+html[data-theme="dnipro"] .modal-body::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+html[data-theme="dnipro"] .blog-content::-webkit-scrollbar-thumb,
+html[data-theme="dnipro"] .modal-body::-webkit-scrollbar-thumb {
+  background: rgba(216, 201, 135, 0.22);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+html[data-theme="dnipro"] .blog-content::-webkit-scrollbar-thumb:hover,
+html[data-theme="dnipro"] .modal-body::-webkit-scrollbar-thumb:hover {
+  background: rgba(216, 201, 135, 0.32);
+  background-clip: padding-box;
+}
+
+/* ── Reduced motion ─────────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="dnipro"] *,
+  html[data-theme="dnipro"] *::before,
+  html[data-theme="dnipro"] *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+  html[data-theme="dnipro"] body::before {
+    opacity: 0 !important;
+  }
+  html[data-theme="dnipro"] .post-card:hover,
+  html[data-theme="dnipro"] .btn:hover:not(:disabled),
+  html[data-theme="dnipro"] .social-chip:hover {
+    transform: none !important;
+  }
+}
