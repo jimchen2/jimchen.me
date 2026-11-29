@@ -1,10 +1,12 @@
 import React from "react";
 import styles from "./MainLayout.module.css";
 import NavigationBar from "./navbar";
+import DoomerScene from "./DoomerScene";
 
 const MainLayout = ({ children, showSidebar = true }) => {
   return (
     <div className={styles.layoutContainer}>
+      <DoomerScene />
       <NavigationBar />
 
       <div className={styles.mainContentWrapper}>
