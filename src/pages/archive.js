@@ -35,7 +35,7 @@ export default function Archive({ years, tags, totalPosts }) {
         .archive {
           max-width: 780px;
           margin: 0 auto;
-          padding: 1.5rem 0 4rem;
+          padding: 1.25rem 0 3rem;
         }
 
         .archive-title {
@@ -49,7 +49,7 @@ export default function Archive({ years, tags, totalPosts }) {
         .archive-intro {
           font-size: 1rem;
           line-height: 1.6;
-          margin: 0 0 2rem;
+          margin: 0 0 1.5rem;
           opacity: 0.75;
         }
 
@@ -59,7 +59,7 @@ export default function Archive({ years, tags, totalPosts }) {
           letter-spacing: 0.08em;
           text-transform: uppercase;
           opacity: 0.65;
-          margin: 0 0 0.9rem;
+          margin: 0 0 0.65rem;
         }
 
         /* ── Tag index ─────────────────────────────────────────────────── */
@@ -67,8 +67,8 @@ export default function Archive({ years, tags, totalPosts }) {
         .archive-tags {
           display: flex;
           flex-wrap: wrap;
-          gap: 0.5rem;
-          margin: 0 0 2.75rem;
+          gap: 0.4rem;
+          margin: 0 0 2rem;
           padding: 0;
           list-style: none;
         }
@@ -77,7 +77,7 @@ export default function Archive({ years, tags, totalPosts }) {
           display: inline-flex;
           align-items: baseline;
           gap: 0.35rem;
-          padding: 0.3rem 0.7rem;
+          padding: 0.2rem 0.6rem;
           border: 1px solid currentColor;
           border-radius: 999px;
           color: inherit;
@@ -113,7 +113,7 @@ export default function Archive({ years, tags, totalPosts }) {
           display: flex;
           flex-wrap: wrap;
           gap: 0.35rem 1rem;
-          margin: 0 0 2.5rem;
+          margin: 0 0 1.75rem;
           padding: 0;
           list-style: none;
           font-size: 0.9375rem;
@@ -135,7 +135,7 @@ export default function Archive({ years, tags, totalPosts }) {
         /* ── Year groups ───────────────────────────────────────────────── */
 
         .archive-year {
-          margin-bottom: 2.75rem;
+          margin-bottom: 2rem;
           scroll-margin-top: 90px;
         }
 
@@ -143,7 +143,7 @@ export default function Archive({ years, tags, totalPosts }) {
           display: flex;
           align-items: baseline;
           gap: 0.75rem;
-          padding-bottom: 0.5rem;
+          padding-bottom: 0.4rem;
           border-bottom: 1px solid currentColor;
           margin: 0 0 0.35rem;
           font-family: "Cormorant Garamond", Georgia, serif;
@@ -170,7 +170,7 @@ export default function Archive({ years, tags, totalPosts }) {
           display: grid;
           grid-template-columns: 5.5rem minmax(0, 1fr);
           gap: 0.25rem 0.9rem;
-          padding: 0.7rem 0;
+          padding: 0.5rem 0;
           border-bottom: 1px solid currentColor;
           border-bottom-color: color-mix(in srgb, currentColor 22%, transparent);
         }
