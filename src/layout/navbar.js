@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
-import { Sun, Moon, Square, Send, Check } from "lucide-react";
+import { Sun, Moon, MoonStar, Square, Send, Check } from "lucide-react";
 import { useGlobalColorScheme } from "./theme.js";
 
 const navLinkStyle = {
@@ -18,6 +18,7 @@ const THEME_OPTIONS = [
   { id: "dark", label: "Dark", Icon: Moon },
   { id: "brutalist", label: "Brutalist", Icon: Square },
   { id: "telegram", label: "Telegram", Icon: Send },
+  { id: "doomer", label: "Doomer", Icon: MoonStar },
 ];
 
 /* Compact icon button that opens a small "pick a theme" menu. */

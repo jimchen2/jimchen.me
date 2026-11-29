@@ -1724,3 +1724,647 @@ html[data-theme="telegram"] .modal-body::-webkit-scrollbar-thumb {
     transition: none;
   }
 }
+
+/* ==========================================================================
+   DOOMER
+   A quiet, late-night palette: soot-black surfaces, rain-washed grays and a
+   restrained oxidized-red glow. Scoped to this theme only.
+   ========================================================================== */
+
+html[data-theme="doomer"] {
+  --dm-void: #101113;
+  --dm-surface: #18191c;
+  --dm-surface-raised: #202124;
+  --dm-surface-deep: #131416;
+  --dm-text: #d5d1ca;
+  --dm-muted: #96928d;
+  --dm-faint: #6e6a68;
+  --dm-line: #393638;
+  --dm-accent: #b65f63;
+  --dm-accent-bright: #d48483;
+  --dm-accent-wash: rgba(182, 95, 99, 0.14);
+
+  --bs-body-color: var(--dm-text);
+  --bs-body-bg: var(--dm-void);
+  --bs-border-color: var(--dm-line);
+  --bs-primary: var(--dm-accent);
+  --bs-primary-rgb: 182, 95, 99;
+  --bs-link-color: var(--dm-accent-bright);
+  --bs-link-hover-color: var(--dm-accent-bright);
+  --bs-secondary-color: var(--dm-muted);
+  --bs-secondary-bg: var(--dm-surface-raised);
+  --bs-tertiary-bg: var(--dm-surface);
+  --bs-emphasis-color: var(--dm-text);
+  --bs-card-bg: var(--dm-surface);
+  --bs-card-color: var(--dm-text);
+  color-scheme: dark;
+}
+
+html[data-theme="doomer"] *,
+html[data-theme="doomer"] *::before,
+html[data-theme="doomer"] *::after {
+  border-radius: 0 !important;
+  transition: none !important;
+}
+
+html[data-theme="doomer"] body {
+  color: var(--dm-text);
+  background-color: var(--dm-void);
+  background-image:
+    radial-gradient(ellipse at 18% -8%, rgba(121, 54, 60, 0.2), transparent 48%),
+    radial-gradient(ellipse at 88% 40%, rgba(83, 83, 73, 0.1), transparent 42%),
+    repeating-linear-gradient(116deg, transparent 0 78px, rgba(225, 215, 208, 0.012) 79px, transparent 80px 154px),
+    linear-gradient(180deg, #111214 0%, #101113 50%, #0c0d0f 100%);
+  background-attachment: fixed;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html[data-theme="doomer"] ::selection {
+  color: #110f10;
+  background: var(--dm-accent-bright);
+}
+
+html[data-theme="doomer"] :focus-visible {
+  outline: 2px solid var(--dm-accent-bright);
+  outline-offset: 3px;
+}
+
+html[data-theme="doomer"] a {
+  color: var(--dm-accent-bright);
+  text-decoration: underline;
+  text-decoration-color: rgba(212, 132, 131, 0.58);
+  text-underline-offset: 0.18em;
+}
+
+html[data-theme="doomer"] a:hover {
+  color: var(--dm-accent-bright);
+}
+
+html[data-theme="doomer"] hr {
+  border: 0;
+  border-top: 1px solid var(--dm-line) !important;
+  opacity: 1;
+}
+
+html[data-theme="doomer"] h1,
+html[data-theme="doomer"] h2,
+html[data-theme="doomer"] h3,
+html[data-theme="doomer"] h4,
+html[data-theme="doomer"] h5,
+html[data-theme="doomer"] h6,
+html[data-theme="doomer"] .card-title {
+  color: var(--dm-text);
+}
+
+/* ── Navigation and theme picker ────────────────────────────────────────── */
+
+html[data-theme="doomer"] .site-nav {
+  color: var(--dm-text) !important;
+  background: rgba(22, 23, 25, 0.97) !important;
+  border-bottom: 1px solid #42383a;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.48) !important;
+}
+
+html[data-theme="doomer"] .site-brand {
+  color: var(--dm-text) !important;
+  font-weight: 650;
+  letter-spacing: 0.015em;
+  text-decoration: none !important;
+}
+
+html[data-theme="doomer"] .site-nav-link {
+  color: var(--dm-muted) !important;
+  text-decoration: none !important;
+}
+
+html[data-theme="doomer"] .site-nav-link:hover {
+  color: var(--dm-text) !important;
+}
+
+html[data-theme="doomer"] .theme-switcher-btn {
+  color: var(--dm-muted) !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+}
+
+html[data-theme="doomer"] .theme-switcher-btn:hover:not(:disabled),
+html[data-theme="doomer"] .theme-switcher-btn[aria-expanded="true"] {
+  color: var(--dm-accent-bright) !important;
+  background: var(--dm-accent-wash) !important;
+  border-color: rgba(212, 132, 131, 0.24) !important;
+}
+
+html[data-theme="doomer"] .theme-menu__panel {
+  background: var(--dm-surface) !important;
+  border: 1px solid var(--dm-line) !important;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55) !important;
+}
+
+html[data-theme="doomer"] .theme-menu__item {
+  color: var(--dm-text) !important;
+  background: transparent !important;
+}
+
+html[data-theme="doomer"] .theme-menu__item:hover:not(.is-active),
+html[data-theme="doomer"] .theme-menu__item.is-active {
+  color: var(--dm-accent-bright) !important;
+  background: var(--dm-accent-wash) !important;
+}
+
+html[data-theme="doomer"] .mobile-menu {
+  background: var(--dm-surface) !important;
+  border: 1px solid var(--dm-line);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55) !important;
+}
+
+html[data-theme="doomer"] .mobile-menu a {
+  color: var(--dm-text) !important;
+}
+
+html[data-theme="doomer"] .mobile-menu__theme-label {
+  color: var(--dm-muted) !important;
+}
+
+/* ── Blog index ─────────────────────────────────────────────────────────── */
+
+html[data-theme="doomer"] .blog-index__header {
+  color: var(--dm-text);
+  border-bottom: 1px solid var(--dm-line) !important;
+}
+
+html[data-theme="doomer"] .blog-index__tag {
+  color: var(--dm-muted);
+}
+
+html[data-theme="doomer"] .blog-index__tag span {
+  color: var(--dm-accent-bright) !important;
+  text-decoration-color: var(--dm-accent-bright) !important;
+}
+
+html[data-theme="doomer"] .blog-index__empty {
+  color: var(--dm-muted);
+  font-family: ui-serif, Georgia, Cambria, "Times New Roman", serif !important;
+}
+
+html[data-theme="doomer"] .search-input {
+  color: var(--dm-text) !important;
+  background: var(--dm-surface-deep) !important;
+  border: 1px solid var(--dm-line) !important;
+  border-right: 0 !important;
+  box-shadow: none !important;
+}
+
+html[data-theme="doomer"] .search-input::placeholder {
+  color: var(--dm-faint);
+}
+
+html[data-theme="doomer"] .search-input:focus {
+  outline: 2px solid var(--dm-accent) !important;
+  outline-offset: 1px;
+  background: #191719 !important;
+}
+
+html[data-theme="doomer"] .search-button {
+  color: var(--dm-accent-bright);
+  background: #242124 !important;
+  border: 1px solid var(--dm-line) !important;
+  border-left: 0 !important;
+}
+
+html[data-theme="doomer"] .search-button svg {
+  color: var(--dm-accent-bright) !important;
+  fill: none !important;
+}
+
+/* ── Post cards ─────────────────────────────────────────────────────────── */
+
+html[data-theme="doomer"] .post-card {
+  color: var(--dm-text);
+  background: var(--dm-surface) !important;
+  border: 1px solid var(--dm-line) !important;
+  border-top: 2px solid #574044 !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+}
+
+html[data-theme="doomer"] .post-card__image {
+  border-left: 1px solid var(--dm-line);
+  filter: grayscale(0.72) brightness(0.8) contrast(0.96);
+}
+
+html[data-theme="doomer"] .post-card__body {
+  color: var(--dm-text);
+  padding: 1.35rem !important;
+}
+
+html[data-theme="doomer"] .post-card__meta {
+  color: var(--dm-muted) !important;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.72rem !important;
+  letter-spacing: 0.045em;
+}
+
+html[data-theme="doomer"] .post-card__title {
+  color: var(--dm-accent-bright) !important;
+  font-family: ui-serif, Georgia, Cambria, "Times New Roman", serif !important;
+  font-weight: 600 !important;
+  text-decoration-color: rgba(212, 132, 131, 0.62) !important;
+  text-underline-offset: 0.15em;
+}
+
+html[data-theme="doomer"] .post-card__excerpt {
+  color: #c1bdb7 !important;
+  font-style: normal !important;
+  line-height: 1.65 !important;
+}
+
+html[data-theme="doomer"] .post-card__tags {
+  border-top: 1px solid var(--dm-line);
+  padding-top: 0.8rem !important;
+}
+
+html[data-theme="doomer"] .post-card__tag {
+  color: var(--dm-accent-bright) !important;
+  text-decoration-color: rgba(212, 132, 131, 0.5) !important;
+}
+
+@media (max-width: 767.98px) {
+  html[data-theme="doomer"] .post-card__image {
+    border-left: 0;
+    border-bottom: 1px solid var(--dm-line);
+  }
+}
+
+/* ── Buttons, forms, pagination and comment cards ───────────────────────── */
+
+html[data-theme="doomer"] .btn {
+  color: var(--dm-text) !important;
+  background: var(--dm-surface-raised) !important;
+  border: 1px solid var(--dm-line) !important;
+  box-shadow: none !important;
+  font-family: inherit !important;
+  transition: none !important;
+}
+
+html[data-theme="doomer"] .btn:hover:not(:disabled),
+html[data-theme="doomer"] .btn:active:not(:disabled) {
+  color: var(--dm-text) !important;
+  background: #292629 !important;
+  border-color: #655052 !important;
+}
+
+html[data-theme="doomer"] .btn-primary {
+  color: #151112 !important;
+  background: var(--dm-accent) !important;
+  border-color: var(--dm-accent) !important;
+  font-weight: 650 !important;
+}
+
+html[data-theme="doomer"] .btn-primary:hover:not(:disabled),
+html[data-theme="doomer"] .btn-primary:active:not(:disabled) {
+  color: #151112 !important;
+  background: var(--dm-accent-bright) !important;
+  border-color: var(--dm-accent-bright) !important;
+}
+
+html[data-theme="doomer"] .btn-outline-primary,
+html[data-theme="doomer"] .btn-light {
+  color: var(--dm-accent-bright) !important;
+  background: #201d20 !important;
+  border-color: #514044 !important;
+}
+
+html[data-theme="doomer"] .form-control {
+  color: var(--dm-text) !important;
+  background: var(--dm-surface-deep) !important;
+  border: 1px solid var(--dm-line) !important;
+  box-shadow: none;
+}
+
+html[data-theme="doomer"] .form-control::placeholder {
+  color: var(--dm-faint);
+}
+
+html[data-theme="doomer"] .form-control:focus {
+  color: var(--dm-text) !important;
+  background: #191719 !important;
+  border-color: var(--dm-accent) !important;
+  box-shadow: 0 0 0 2px var(--dm-accent-wash) !important;
+}
+
+html[data-theme="doomer"] .form-label {
+  color: var(--dm-muted);
+}
+
+html[data-theme="doomer"] .card {
+  color: var(--dm-text);
+  background: var(--dm-surface) !important;
+  border: 1px solid var(--dm-line) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
+}
+
+html[data-theme="doomer"] .card-header {
+  color: var(--dm-text);
+  background: #211d20 !important;
+  border-bottom: 1px solid var(--dm-line) !important;
+}
+
+html[data-theme="doomer"] .card-title,
+html[data-theme="doomer"] .card-text {
+  color: var(--dm-text);
+}
+
+html[data-theme="doomer"] .card-subtitle,
+html[data-theme="doomer"] .text-muted {
+  color: var(--dm-muted) !important;
+}
+
+html[data-theme="doomer"] .page-link {
+  color: var(--dm-accent-bright) !important;
+  background: var(--dm-surface) !important;
+  border: 1px solid var(--dm-line) !important;
+}
+
+html[data-theme="doomer"] .page-item.active .page-link {
+  color: #151112 !important;
+  background: var(--dm-accent) !important;
+  border-color: var(--dm-accent) !important;
+}
+
+html[data-theme="doomer"] .page-item.disabled .page-link {
+  color: var(--dm-faint) !important;
+  background: var(--dm-surface-deep) !important;
+}
+
+/* ── Single post ────────────────────────────────────────────────────────── */
+
+html[data-theme="doomer"] .blog-meta {
+  color: var(--dm-muted) !important;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.74rem;
+  letter-spacing: 0.025em;
+}
+
+html[data-theme="doomer"] .blog-tag {
+  color: var(--dm-accent-bright) !important;
+  text-decoration: underline !important;
+  text-decoration-color: rgba(212, 132, 131, 0.5) !important;
+}
+
+html[data-theme="doomer"] .blog-title {
+  color: var(--dm-text) !important;
+  font-family: ui-serif, Georgia, Cambria, "Times New Roman", serif !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.025em;
+  line-height: 1.06 !important;
+}
+
+html[data-theme="doomer"] .blog-content {
+  color: var(--dm-text) !important;
+  background: rgba(24, 25, 28, 0.92);
+  border: 1px solid var(--dm-line);
+  border-left: 2px solid #584044;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.2);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+  font-size: 1rem !important;
+  line-height: 1.75 !important;
+  padding: clamp(1rem, 3vw, 2rem);
+}
+
+html[data-theme="doomer"] .blog-content h1,
+html[data-theme="doomer"] .blog-content h2,
+html[data-theme="doomer"] .blog-content h3,
+html[data-theme="doomer"] .blog-content h4,
+html[data-theme="doomer"] .blog-content h5,
+html[data-theme="doomer"] .blog-content h6 {
+  color: var(--dm-text) !important;
+  font-family: ui-serif, Georgia, Cambria, "Times New Roman", serif !important;
+  font-weight: 600 !important;
+  line-height: 1.25 !important;
+}
+
+html[data-theme="doomer"] .blog-content h2 {
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--dm-line);
+}
+
+html[data-theme="doomer"] .blog-content h3,
+html[data-theme="doomer"] .blog-content h4 {
+  color: #d09a91 !important;
+}
+
+html[data-theme="doomer"] .blog-content p,
+html[data-theme="doomer"] .blog-content li {
+  color: #c8c4be;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+  font-size: 1rem !important;
+  line-height: 1.8 !important;
+}
+
+html[data-theme="doomer"] .blog-content blockquote {
+  color: #d2ccc5;
+  background: rgba(83, 47, 51, 0.2);
+  border: 1px solid #49383a;
+  border-left: 3px solid var(--dm-accent);
+  font-style: italic !important;
+  padding: 0.9rem 1.1rem !important;
+}
+
+html[data-theme="doomer"] .blog-content code {
+  color: #dfa19d;
+  background: #242023;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace !important;
+}
+
+html[data-theme="doomer"] .blog-content pre,
+html[data-theme="doomer"] .code-block pre {
+  color: #d1cbc5 !important;
+  background: #101113 !important;
+  border: 1px solid #3b3537;
+  box-shadow: inset 3px 0 0 #49383a;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace !important;
+}
+
+html[data-theme="doomer"] .blog-content pre code,
+html[data-theme="doomer"] .code-block pre code {
+  color: inherit !important;
+  background: transparent !important;
+}
+
+html[data-theme="doomer"] .copy-button {
+  color: var(--dm-text) !important;
+  background: #282326 !important;
+  border: 1px solid var(--dm-line) !important;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace !important;
+}
+
+html[data-theme="doomer"] .copied-notification {
+  color: var(--dm-text) !important;
+  background: #32272a !important;
+  border: 1px solid #574044;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace !important;
+}
+
+html[data-theme="doomer"] .blog-content img,
+html[data-theme="doomer"] .blog-content video,
+html[data-theme="doomer"] .blog-content iframe {
+  border: 1px solid var(--dm-line);
+  filter: grayscale(0.28) brightness(0.86) contrast(0.97);
+}
+
+html[data-theme="doomer"] .blog-content table {
+  color: var(--dm-text);
+  border: 1px solid var(--dm-line);
+}
+
+html[data-theme="doomer"] .blog-content table th {
+  color: var(--dm-text);
+  background: #292528;
+}
+
+html[data-theme="doomer"] .blog-content table th,
+html[data-theme="doomer"] .blog-content table td {
+  border: 1px solid var(--dm-line) !important;
+}
+
+html[data-theme="doomer"] .blog-content details {
+  color: var(--dm-text);
+  background: var(--dm-surface-raised);
+  border: 1px solid var(--dm-line);
+}
+
+html[data-theme="doomer"] .blog-content a {
+  color: var(--dm-accent-bright);
+  text-decoration: underline;
+  text-decoration-color: rgba(212, 132, 131, 0.58);
+}
+
+/* ── Table of contents ──────────────────────────────────────────────────── */
+
+html[data-theme="doomer"] .accordion .card {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+html[data-theme="doomer"] .accordion .card-header.toc-toggle {
+  color: var(--dm-text) !important;
+  background: var(--dm-surface) !important;
+  border: 1px solid var(--dm-line) !important;
+  font-size: 0.85rem;
+}
+
+html[data-theme="doomer"] .accordion .card-header.toc-toggle.is-active {
+  color: var(--dm-accent-bright) !important;
+  background: #292124 !important;
+  border-color: #68484c !important;
+}
+
+html[data-theme="doomer"] .accordion .card-body {
+  color: var(--dm-muted);
+  background: var(--dm-surface-deep);
+  border: 1px solid var(--dm-line);
+  border-top: 0;
+}
+
+html[data-theme="doomer"] .accordion .hover\:bg-gray-100:hover {
+  color: var(--dm-text);
+  background: transparent;
+}
+
+html[data-theme="doomer"] .hash-link {
+  color: var(--dm-muted);
+  text-decoration: none;
+}
+
+/* ── About page ─────────────────────────────────────────────────────────── */
+
+html[data-theme="doomer"] .page-container {
+  color: var(--dm-text);
+  background: rgba(24, 25, 28, 0.9);
+  border: 1px solid var(--dm-line);
+  border-top: 2px solid #574044;
+  box-shadow: 0 14px 38px rgba(0, 0, 0, 0.24);
+}
+
+html[data-theme="doomer"] .about-title {
+  color: var(--dm-text) !important;
+  font-family: ui-serif, Georgia, Cambria, "Times New Roman", serif !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.045em;
+}
+
+html[data-theme="doomer"] .bio {
+  color: #bcb7b1 !important;
+  border-left: 2px solid var(--dm-accent);
+  padding-left: 1rem;
+}
+
+html[data-theme="doomer"] .section-title {
+  color: var(--dm-muted) !important;
+  opacity: 1 !important;
+}
+
+html[data-theme="doomer"] .meta-grid {
+  background: var(--dm-surface-deep);
+  border: 1px solid var(--dm-line) !important;
+}
+
+html[data-theme="doomer"] .social-chip {
+  color: var(--dm-text) !important;
+  background: #1d1d20;
+  border: 1px solid var(--dm-line) !important;
+  box-shadow: none !important;
+  text-decoration: none !important;
+}
+
+html[data-theme="doomer"] .social-chip:hover {
+  color: var(--dm-accent-bright) !important;
+  background: #242023;
+  transform: none !important;
+}
+
+html[data-theme="doomer"] .blog-list li::before {
+  color: var(--dm-accent);
+  content: "—";
+}
+
+html[data-theme="doomer"] .blog-list a {
+  color: var(--dm-accent-bright) !important;
+  text-decoration: underline;
+  text-decoration-color: rgba(212, 132, 131, 0.5);
+}
+
+html[data-theme="doomer"] .gallery-item {
+  border: 1px solid var(--dm-line);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+}
+
+html[data-theme="doomer"] .gallery-item img {
+  filter: grayscale(0.58) brightness(0.78) contrast(0.94);
+}
+
+html[data-theme="doomer"] .gallery-item:hover img {
+  transform: none !important;
+}
+
+/* Keep nested article panels readable without bright default scrollbars. */
+html[data-theme="doomer"] .blog-content,
+html[data-theme="doomer"] .modal-body {
+  scrollbar-width: thin;
+  scrollbar-color: #5a4a4d var(--dm-surface-deep);
+}
+
+html[data-theme="doomer"] .blog-content::-webkit-scrollbar,
+html[data-theme="doomer"] .modal-body::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+html[data-theme="doomer"] .blog-content::-webkit-scrollbar-thumb,
+html[data-theme="doomer"] .modal-body::-webkit-scrollbar-thumb {
+  background: #5a4a4d;
+}
