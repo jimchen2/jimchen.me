@@ -171,6 +171,25 @@ export default function App() {
           opacity: 0.8;
         }
 
+        .archive-note {
+          font-size: 0.95rem;
+          line-height: 1.6;
+          margin: -1.5rem 0 3rem;
+          opacity: 0.75;
+        }
+
+        .archive-note a {
+          color: inherit;
+          font-weight: 600;
+          text-decoration: underline;
+          text-decoration-thickness: 1.5px;
+          text-underline-offset: 3px;
+        }
+
+        .archive-note a:hover {
+          opacity: 0.8;
+        }
+
         .gallery {
           display: flex;
           flex-direction: column;
@@ -289,6 +308,11 @@ export default function App() {
               </span>
             </li>
           </ul>
+          <p className="archive-note">
+            Looking for something older? Browse the{" "}
+            <a href="/archive">full archive</a> — every post grouped by year,
+            along with all the tags.
+          </p>
         </section>
 
         <div className="gallery">

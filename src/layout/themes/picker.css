@@ -64,3 +64,16 @@ html[data-theme="dark"] .theme-menu__item:hover:not(.is-active) {
   background-color: rgba(255, 255, 255, 0.08) !important;
 }
 
+/* In the mobile dropdown the trigger sits at the menu's left edge, directly
+   under the About link, so the panel has to open to the right — otherwise it
+   would hang off the side of the screen. */
+.mobile-menu .theme-menu__panel {
+  left: 0 !important;
+  right: auto !important;
+}
+
+/* Phones need a bigger tap target than the desktop-sized icon button. */
+.mobile-menu .theme-switcher-btn {
+  width: 2rem;
+  height: 2rem;
+}

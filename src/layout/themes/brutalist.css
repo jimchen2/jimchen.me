@@ -172,11 +172,6 @@ html[data-theme="brutalist"] .theme-menu__item.is-active {
   background-color: var(--br-yellow) !important;
 }
 
-html[data-theme="brutalist"] .mobile-menu__theme-label {
-  color: var(--br-ink) !important;
-  font-family: var(--br-mono) !important;
-}
-
 html[data-theme="brutalist"] .mobile-menu {
   background: var(--br-white) !important;
   border: 3px solid var(--br-ink);
@@ -729,3 +724,110 @@ html[data-theme="brutalist"] .gallery-item:hover img {
   transform: none;
 }
 
+/* ── Archive page ───────────────────────────────────────────────────────── */
+
+html[data-theme="brutalist"] .archive-title {
+  font-family: var(--br-display) !important;
+  font-size: clamp(3rem, 10vw, 5.5rem) !important;
+  font-weight: 900 !important;
+  letter-spacing: -0.055em;
+  line-height: 0.82 !important;
+  text-transform: uppercase;
+}
+
+html[data-theme="brutalist"] .archive-intro {
+  border-left: 8px solid var(--br-ink);
+  font-family: var(--br-body) !important;
+  font-size: 1rem !important;
+  font-weight: 700;
+  opacity: 1;
+  padding-left: 0.85rem;
+}
+
+html[data-theme="brutalist"] .archive-section-title {
+  background: var(--br-ink);
+  color: var(--br-yellow);
+  display: inline-block;
+  font-family: var(--br-mono) !important;
+  letter-spacing: 0.14em;
+  opacity: 1;
+  padding: 0.25rem 0.55rem;
+}
+
+html[data-theme="brutalist"] .archive-tag {
+  background: var(--br-white);
+  border: 3px solid var(--br-ink);
+  border-radius: 0;
+  box-shadow: 3px 3px 0 var(--br-ink);
+  font-family: var(--br-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 0.25rem 0.55rem;
+  text-transform: uppercase;
+}
+
+html[data-theme="brutalist"] .archive-tag:hover {
+  background: var(--br-yellow);
+  opacity: 1;
+  transform: none;
+}
+
+html[data-theme="brutalist"] .archive-tag__count {
+  color: var(--br-ink);
+  opacity: 1;
+}
+
+html[data-theme="brutalist"] .archive-year-link {
+  font-family: var(--br-mono) !important;
+  font-weight: 700;
+  opacity: 1;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 4px;
+}
+
+html[data-theme="brutalist"] .archive-year__heading {
+  border-bottom: 4px solid var(--br-ink);
+  font-family: var(--br-display) !important;
+  font-size: 2.25rem;
+  text-transform: uppercase;
+}
+
+html[data-theme="brutalist"] .archive-year__count {
+  font-family: var(--br-mono) !important;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+html[data-theme="brutalist"] .archive-post {
+  border-bottom: 2px solid var(--br-ink) !important;
+  padding: 0.75rem 0;
+}
+
+html[data-theme="brutalist"] .archive-post__date {
+  font-family: var(--br-mono) !important;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  opacity: 1;
+  text-transform: uppercase;
+}
+
+html[data-theme="brutalist"] .archive-post__title {
+  font-family: var(--br-display) !important;
+  font-weight: 900 !important;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 3px;
+}
+
+html[data-theme="brutalist"] .archive-post__meta,
+html[data-theme="brutalist"] .archive-post__tag {
+  font-family: var(--br-mono) !important;
+  font-size: 0.75rem;
+  font-weight: 700;
+  opacity: 1;
+  text-transform: uppercase;
+}
