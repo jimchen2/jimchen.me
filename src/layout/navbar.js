@@ -2,26 +2,8 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
-import { Sun, Moon, MoonStar, Square, Send, Check } from "lucide-react";
+import { Sun, Moon, Square, Send, Check } from "lucide-react";
 import { useGlobalColorScheme } from "./theme.js";
-
-const DniproWaveMoonIcon = ({ size = 16, strokeWidth = 2, ...props }) => (
-  <svg
-    width={size}
-    height={size}
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth={strokeWidth}
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    {...props}
-  >
-    <path d="M14.5 2.8A5.2 5.2 0 1 0 16 11.8 4.6 4.6 0 0 1 14.5 2.8Z" />
-    <path d="M2 16.5c2.2-1.8 4.4-1.8 6.6 0s4.4 1.8 6.8 0 4.4-1.8 6.6 0" />
-    <path d="M2 20.5c2.2-1.5 4.4-1.5 6.6 0s4.4 1.5 6.8 0 4.4-1.5 6.6 0" />
-  </svg>
-);
 
 const navLinkStyle = {
   fontSize: "1.2rem",
@@ -36,8 +18,6 @@ const THEME_OPTIONS = [
   { id: "dark", label: "Dark", Icon: Moon },
   { id: "brutalist", label: "Brutalist", Icon: Square },
   { id: "telegram", label: "Telegram", Icon: Send },
-  { id: "doomer", label: "Doomer", Icon: MoonStar },
-  { id: "dnipro", label: "Dnipro", Icon: DniproWaveMoonIcon },
 ];
 
 /* Compact icon button that opens a small "pick a theme" menu. */
