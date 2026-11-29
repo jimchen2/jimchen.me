@@ -1,0 +1,930 @@
+/* ==========================================================================
+   TELEGRAM
+   A replica of Telegram Web A's light theme (web.telegram.org/a — the
+   client implemented in github.com/Ajaxy/telegram-tt), applied to this
+   blog's own components. The green wallpaper, blue accents, pill buttons
+   and rounded white "island" cards all come from that client's design
+   tokens. Scoped entirely behind html[data-theme="telegram"] so the
+   light, dark and brutalist appearances stay untouched.
+   ========================================================================== */
+
+html[data-theme="telegram"] {
+  /* Accent */
+  --tg-primary: #3390ec;
+  --tg-primary-shade: #2f84d9;
+  --tg-primary-tint: rgba(51, 144, 236, 0.1);
+  --tg-primary-tint-hover: rgba(51, 144, 236, 0.2);
+
+  /* Surfaces */
+  --tg-background: #ffffff;
+  --tg-background-secondary: #f4f4f5;
+  --tg-chat-hover: #f4f4f5;
+  --tg-item-active: #ededed;
+
+  /* Text + borders */
+  --tg-text: #000000;
+  --tg-text-secondary: #707579;
+  --tg-text-placeholder: #a2acb4;
+  --tg-borders: #dadce0;
+  --tg-error: #ff3b30;
+
+  /* Message bubbles */
+  --tg-in-bg: #ffffff;
+  --tg-out-bg: #e1ffc7;
+  --tg-in-text: #000000;
+  --tg-out-text: #000000;
+  --tg-link: #3390ec;
+  --tg-out-link: #3f8c00;
+  --tg-code: #4a729a;
+  --tg-code-own: #3c7940;
+  --tg-code-bg: rgba(112, 117, 121, 0.08);
+
+  /* Shadows */
+  --tg-shadow-island: 0 1px 4px 0 rgba(0, 0, 0, 0.05);
+  --tg-shadow-pane: 0 1px 5px -1px rgba(0, 0, 0, 0.21);
+  --tg-shadow-menu: 0 4px 8px 2px rgba(114, 114, 114, 0.25);
+  --tg-default-shadow: rgba(16, 35, 47, 0.15);
+
+  /* Radii */
+  --tg-radius-island: 1.5rem;
+  --tg-radius-header: 2rem;
+  --tg-radius-list-item: 1rem;
+  --tg-radius-default: 1rem;
+  --tg-radius-default-small: 0.625rem;
+  --tg-radius-messages: 0.9375rem;
+  --tg-radius-messages-small: 0.375rem;
+
+  /* The current default light wallpaper: green gradient + Telegram doodles,
+     blended soft-light, exactly like Web A's default theme. */
+  --tg-wallpaper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.34' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M26 44l34 12-16 22-7-13z'/%3E%3Cpath d='M60 56L44 78'/%3E%3Cpath d='M118 30c-4-7-15-5-15 4 0 7 15 15 15 15s15-8 15-15c0-9-11-11-15-4z'/%3E%3Cpath d='M206 18l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z'/%3E%3Cpath d='M38 118a9 9 0 0 1 9-9 12 12 0 0 1 22 4 8 8 0 0 1 1 16H47a9 9 0 0 1-9-11z'/%3E%3Ccircle cx='160' cy='104' r='12'/%3E%3Cpath d='M146 112c8 4 19 2 26-5'/%3E%3Cpath d='M154 104h.1M166 104h.1M155 110c3 3 9 3 12 0'/%3E%3Cpath d='M228 92c-8 0-12 5-12 12v10l6-4h12c8 0 12-5 12-12s-6-6-18-6z'/%3E%3Cpath d='M22 196c4-6 12-6 16 0 4-6 12-6 16 0'/%3E%3Ccircle cx='92' cy='196' r='5'/%3E%3Cpath d='M92 184v-4M92 212v-4M80 196h-4M108 196h-4M83 187l-3-3M104 208l-3-3M83 205l-3 3M104 184l-3 3'/%3E%3Cpath d='M96 148c8-8 22-8 30 0M126 148c8-8 22-8 30 0'/%3E%3Cpath d='M190 178l-10 26 14-6 14 6-10-26z'/%3E%3Cpath d='M210 158l3 7 7 .7-5 5 1.5 7-6.5-3.7-6.5 3.7 1.5-7-5-5 7-.7z'/%3E%3Cpath d='M60 232h24M72 220v24'/%3E%3Ccircle cx='160' cy='214' r='10'/%3E%3Cpath d='M156 214h.1M164 214h.1M156 219c2.6 2 5.4 2 8 0'/%3E%3Cpath d='M224 232c-5 0-8 3-8 8v10l4-3h8c5 0 8-3 8-8'/%3E%3Cpath d='M30 78l3 7 7 .7-5 5 1.5 7-6.5-3.7-6.5 3.7 1.5-7-5-5 7-.7z'/%3E%3C/g%3E%3Cg fill='%23ffffff' fill-opacity='0.3'%3E%3Ccircle cx='192' cy='52' r='3'/%3E%3Ccircle cx='132' cy='248' r='2.6'/%3E%3Ccircle cx='214' cy='146' r='3'/%3E%3Ccircle cx='40' cy='168' r='2.4'/%3E%3Ccircle cx='176' cy='40' r='2.4'/%3E%3Ccircle cx='24' cy='236' r='2.4'/%3E%3C/g%3E%3C/svg%3E");
+
+  --bs-body-color: var(--tg-text);
+  --bs-body-bg: var(--tg-background);
+  --bs-border-color: var(--tg-borders);
+  --bs-primary: var(--tg-primary);
+  --bs-primary-rgb: 51, 144, 236;
+  --bs-link-color: var(--tg-link);
+  --bs-link-hover-color: var(--tg-primary-shade);
+  --bs-border-radius: var(--tg-radius-default);
+}
+
+/* ── Base canvas & type ─────────────────────────────────────────────────── */
+
+html[data-theme="telegram"] body {
+  color: var(--tg-text);
+  background-color: #aac192;
+  background-image:
+    var(--tg-wallpaper),
+    radial-gradient(circle at 14% 88%, #c5d3b0 0%, rgba(197, 211, 176, 0) 46%),
+    radial-gradient(circle at 84% 10%, #8eba89 0%, rgba(142, 186, 137, 0) 52%),
+    radial-gradient(circle at 72% 78%, #83b28f 0%, rgba(131, 178, 143, 0) 48%),
+    radial-gradient(circle at 34% 18%, #bdcd8c 0%, rgba(189, 205, 140, 0) 54%),
+    linear-gradient(160deg, #bdcd8c 0%, #a9c595 36%, #8fbb93 68%, #c5d3b0 100%);
+  background-size: 260px 260px, auto, auto, auto, auto, auto;
+  background-attachment: fixed;
+  background-blend-mode: soft-light, normal, normal, normal, normal, normal;
+  font-family: "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  user-select: none;
+}
+
+/* Readable content stays selectable, like Telegram's message text. */
+html[data-theme="telegram"] input,
+html[data-theme="telegram"] textarea,
+html[data-theme="telegram"] .blog-content,
+html[data-theme="telegram"] .post-card__excerpt,
+html[data-theme="telegram"] .card-text {
+  user-select: text;
+}
+
+html[data-theme="telegram"] button,
+html[data-theme="telegram"] input,
+html[data-theme="telegram"] select,
+html[data-theme="telegram"] textarea {
+  font-family: inherit;
+}
+
+html[data-theme="telegram"] ::selection {
+  color: var(--tg-text);
+  background: rgba(51, 144, 236, 0.3);
+}
+
+html[data-theme="telegram"] :focus-visible {
+  outline: 2px solid var(--tg-primary);
+  outline-offset: 2px;
+}
+
+html[data-theme="telegram"] a {
+  color: var(--tg-link);
+  text-decoration: none;
+}
+
+html[data-theme="telegram"] a:hover {
+  text-decoration: underline;
+}
+
+html[data-theme="telegram"] hr {
+  border: 0;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+/* ── Navigation ─────────────────────────────────────────────────────────── */
+/* Web A's top bar is a floating white pill over the wallpaper. */
+
+html[data-theme="telegram"] .site-nav {
+  top: 1rem !important;
+  left: 1rem !important;
+  right: 1rem !important;
+  max-width: 47.5rem;
+  margin: 0 auto;
+  color: var(--tg-text) !important;
+  background-color: var(--tg-background) !important;
+  border-radius: var(--tg-radius-header);
+  box-shadow: var(--tg-shadow-pane) !important;
+}
+
+html[data-theme="telegram"] .site-brand {
+  color: var(--tg-primary) !important;
+  font-weight: 600;
+  text-decoration: none !important;
+}
+
+html[data-theme="telegram"] .site-nav-link {
+  color: var(--tg-text-secondary);
+  text-decoration: none;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+html[data-theme="telegram"] .site-nav-link:hover {
+  color: var(--tg-text);
+  text-decoration: none;
+}
+
+/* ── Theme picker ───────────────────────────────────────────────────────── */
+
+html[data-theme="telegram"] .theme-switcher-btn {
+  color: var(--tg-text-secondary);
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+html[data-theme="telegram"] .theme-switcher-btn:hover:not(:disabled),
+html[data-theme="telegram"] .theme-switcher-btn[aria-expanded="true"] {
+  color: var(--tg-text);
+  background-color: var(--tg-chat-hover);
+}
+
+html[data-theme="telegram"] .theme-menu__panel {
+  min-width: 9.5rem !important;
+  padding: 0.5rem !important;
+  gap: 2px !important;
+  background-color: var(--tg-background) !important;
+  border: 0 !important;
+  border-radius: var(--tg-radius-default) !important;
+  box-shadow: var(--tg-shadow-menu) !important;
+}
+
+html[data-theme="telegram"] .theme-menu__item {
+  padding: 0.5rem 0.625rem !important;
+  border: 0 !important;
+  border-radius: var(--tg-radius-default-small) !important;
+  background-color: transparent !important;
+  color: var(--tg-text) !important;
+  font-size: 0.9375rem !important;
+  font-weight: 500 !important;
+  text-align: left;
+  transition: background-color 0.12s ease;
+}
+
+html[data-theme="telegram"] .theme-menu__item:hover:not(.is-active) {
+  background-color: var(--tg-chat-hover) !important;
+}
+
+html[data-theme="telegram"] .theme-menu__item.is-active {
+  background-color: var(--tg-primary-tint) !important;
+  color: var(--tg-primary) !important;
+  font-weight: 600 !important;
+}
+
+html[data-theme="telegram"] .mobile-menu {
+  background-color: var(--tg-background) !important;
+  border: 0 !important;
+  border-radius: var(--tg-radius-island) !important;
+  box-shadow: var(--tg-shadow-pane) !important;
+}
+
+html[data-theme="telegram"] .mobile-menu__theme-label {
+  color: var(--tg-text-secondary) !important;
+}
+
+html[data-theme="telegram"] .mobile-menu a {
+  color: var(--tg-text);
+  text-decoration: none;
+}
+
+/* ── Blog index ─────────────────────────────────────────────────────────── */
+
+html[data-theme="telegram"] .blog-index {
+  max-width: 47.5rem !important;
+}
+
+html[data-theme="telegram"] .blog-index__header {
+  padding: 0.75rem 1rem !important;
+  color: var(--tg-text);
+  background: var(--tg-background);
+  border: 0 !important;
+  border-radius: var(--tg-radius-list-item) !important;
+  box-shadow: var(--tg-shadow-island) !important;
+}
+
+html[data-theme="telegram"] .blog-index__tag {
+  color: var(--tg-text) !important;
+  font-weight: 500;
+}
+
+html[data-theme="telegram"] .blog-index__tag span {
+  color: var(--tg-link) !important;
+  text-decoration: none;
+}
+
+html[data-theme="telegram"] .blog-index__empty {
+  color: var(--tg-text);
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+
+html[data-theme="telegram"] .search-input {
+  color: var(--tg-text) !important;
+  background: var(--tg-background) !important;
+  border: 1px solid var(--tg-borders) !important;
+  border-radius: var(--tg-radius-default-small) 0 0 var(--tg-radius-default-small) !important;
+  box-shadow: none !important;
+  font-size: 0.9375rem !important;
+  padding: 0.4375rem 0.625rem !important;
+  outline: none;
+}
+
+html[data-theme="telegram"] .search-input::placeholder {
+  color: var(--tg-text-placeholder);
+}
+
+html[data-theme="telegram"] .search-input:focus {
+  border-color: var(--tg-primary) !important;
+}
+
+html[data-theme="telegram"] .search-button {
+  color: var(--tg-text-secondary) !important;
+  background: var(--tg-background) !important;
+  border: 1px solid var(--tg-borders) !important;
+  border-left: 0 !important;
+  border-radius: 0 var(--tg-radius-default-small) var(--tg-radius-default-small) 0 !important;
+}
+
+html[data-theme="telegram"] .search-button svg {
+  color: var(--tg-text-secondary);
+}
+
+/* ── Post cards ─────────────────────────────────────────────────────────── */
+/* Each post is a floating white island over the wallpaper, like a chat-list
+   card. */
+
+html[data-theme="telegram"] .post-card {
+  color: var(--tg-text);
+  background: var(--tg-background) !important;
+  border: 0 !important;
+  border-radius: var(--tg-radius-list-item) !important;
+  box-shadow: var(--tg-shadow-island) !important;
+}
+
+html[data-theme="telegram"] .post-card__image {
+  border-radius: var(--tg-radius-default-small) !important;
+}
+
+html[data-theme="telegram"] .post-card__body {
+  padding: 1rem 1.125rem !important;
+}
+
+html[data-theme="telegram"] .post-card__meta {
+  color: var(--tg-text-secondary) !important;
+  font-size: 0.8125rem !important;
+}
+
+html[data-theme="telegram"] .post-card__title {
+  color: var(--tg-link) !important;
+  font-size: 1.0625rem !important;
+  font-weight: 500 !important;
+  text-decoration: none !important;
+  overflow-wrap: anywhere;
+}
+
+html[data-theme="telegram"] .post-card__title:hover {
+  text-decoration: underline !important;
+}
+
+html[data-theme="telegram"] .post-card__excerpt {
+  color: var(--tg-text) !important;
+  font-size: 0.9375rem !important;
+  font-style: normal !important;
+  line-height: 1.5 !important;
+  overflow-wrap: anywhere !important;
+  word-break: normal !important;
+}
+
+html[data-theme="telegram"] .post-card__tags {
+  border-top: 0 !important;
+  padding-top: 0.75rem !important;
+  margin-top: 0.75rem !important;
+}
+
+html[data-theme="telegram"] .post-card__tag {
+  color: var(--tg-link) !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: var(--tg-radius-default-small) !important;
+  font-size: 0.8125rem !important;
+  font-weight: 500 !important;
+  padding: 0.1875rem 0.5rem !important;
+  text-decoration: none !important;
+  transition: background-color 0.12s ease;
+}
+
+html[data-theme="telegram"] .post-card__tag:hover {
+  color: var(--tg-text) !important;
+  background: var(--tg-chat-hover) !important;
+  text-decoration: none !important;
+}
+
+/* ── Buttons, forms, pagination ─────────────────────────────────────────── */
+/* Web A buttons are text/icon pills without boxed chrome. */
+
+html[data-theme="telegram"] .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  padding: 0.375rem 0.75rem;
+  color: var(--tg-primary);
+  background: transparent;
+  border: 0;
+  border-radius: var(--tg-radius-default-small);
+  box-shadow: none;
+  font-family: inherit;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: none;
+  text-transform: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+html[data-theme="telegram"] .btn:hover:not(:disabled) {
+  color: var(--tg-primary);
+  background: var(--tg-primary-tint);
+  text-decoration: none;
+}
+
+html[data-theme="telegram"] .btn:active:not(:disabled) {
+  background: var(--tg-primary-tint-hover);
+}
+
+html[data-theme="telegram"] .btn:disabled {
+  color: var(--tg-text-placeholder);
+  background: transparent;
+  opacity: 1;
+}
+
+html[data-theme="telegram"] .btn-sm {
+  padding: 0.25rem 0.5rem;
+  border-radius: var(--tg-radius-default-small);
+  font-size: 0.8125rem;
+}
+
+html[data-theme="telegram"] .btn-primary {
+  padding: 0.625rem 1.25rem;
+  color: #ffffff;
+  background: var(--tg-primary) !important;
+  border: 0 !important;
+  border-radius: var(--tg-radius-default) !important;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+
+html[data-theme="telegram"] .btn-primary:hover:not(:disabled) {
+  color: #ffffff;
+  background: var(--tg-primary-shade) !important;
+}
+
+html[data-theme="telegram"] .btn-outline-primary,
+html[data-theme="telegram"] .btn-light {
+  color: var(--tg-primary);
+  background: transparent;
+  border: 0 !important;
+}
+
+html[data-theme="telegram"] .btn-outline-primary:hover:not(:disabled),
+html[data-theme="telegram"] .btn-light:hover:not(:disabled) {
+  color: var(--tg-primary);
+  background: var(--tg-primary-tint);
+}
+
+html[data-theme="telegram"] .form-control {
+  min-height: 3rem;
+  padding: 0.6875rem 0.875rem;
+  color: var(--tg-text);
+  background-color: var(--tg-background);
+  border: 1px solid var(--tg-borders) !important;
+  border-radius: var(--tg-radius-default-small) !important;
+  box-shadow: none !important;
+  font-size: 1rem;
+  line-height: 1.25rem;
+  transition: border-color 0.15s ease;
+}
+
+html[data-theme="telegram"] .form-control::placeholder {
+  color: var(--tg-text-placeholder);
+}
+
+html[data-theme="telegram"] .form-control:focus {
+  color: var(--tg-text);
+  background-color: var(--tg-background);
+  border-color: var(--tg-primary) !important;
+  box-shadow: none !important;
+}
+
+html[data-theme="telegram"] .form-label {
+  margin-bottom: 0.375rem;
+  color: var(--tg-text-secondary);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+html[data-theme="telegram"] .pagination {
+  gap: 0.375rem;
+}
+
+html[data-theme="telegram"] .page-link {
+  min-width: 2.5rem;
+  padding: 0.375rem 0.625rem;
+  color: var(--tg-text) !important;
+  background: var(--tg-background) !important;
+  border: 0 !important;
+  border-radius: var(--tg-radius-default-small) !important;
+  text-align: center;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+html[data-theme="telegram"] .page-link:hover {
+  color: var(--tg-text) !important;
+  background: var(--tg-chat-hover) !important;
+}
+
+html[data-theme="telegram"] .page-item.active .page-link,
+html[data-theme="telegram"] .page-item.active .page-link:hover {
+  color: #ffffff !important;
+  background: var(--tg-primary) !important;
+}
+
+html[data-theme="telegram"] .page-item.disabled .page-link {
+  color: var(--tg-text-placeholder) !important;
+  background: transparent !important;
+}
+
+/* ── Generic cards (comments, inputs) ───────────────────────────────────── */
+
+html[data-theme="telegram"] .card {
+  color: var(--tg-text);
+  background: var(--tg-background) !important;
+  border: 0 !important;
+  border-radius: var(--tg-radius-default) !important;
+  box-shadow: var(--tg-shadow-island) !important;
+}
+
+html[data-theme="telegram"] .card-header {
+  padding: 0.6875rem 1rem;
+  color: var(--tg-text) !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: var(--tg-radius-default) var(--tg-radius-default) 0 0 !important;
+  font-weight: 500;
+}
+
+html[data-theme="telegram"] .card-text {
+  white-space: pre-wrap;
+}
+
+html[data-theme="telegram"] .text-muted {
+  color: var(--tg-text-secondary) !important;
+}
+
+/* ── Single post ────────────────────────────────────────────────────────── */
+
+html[data-theme="telegram"] .blog-header {
+  margin-bottom: 0.5rem !important;
+}
+
+html[data-theme="telegram"] .blog-meta {
+  color: var(--tg-text-secondary) !important;
+  font-size: 0.8125rem !important;
+}
+
+html[data-theme="telegram"] .blog-tag {
+  color: var(--tg-link) !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: var(--tg-radius-default-small) !important;
+  font-size: 0.8125rem !important;
+  font-weight: 500 !important;
+  padding: 0.1875rem 0.5rem !important;
+  text-decoration: none !important;
+  transition: background-color 0.12s ease;
+}
+
+html[data-theme="telegram"] .blog-tag:hover {
+  color: var(--tg-text) !important;
+  background: var(--tg-chat-hover) !important;
+  text-decoration: none !important;
+}
+
+html[data-theme="telegram"] .blog-title {
+  margin-bottom: 0.5rem !important;
+  padding: 0.5rem 1.5rem;
+  color: var(--tg-text) !important;
+  background: var(--tg-in-bg);
+  border-radius: var(--tg-radius-default);
+  box-shadow: var(--tg-shadow-island);
+  font-size: 1.75rem !important;
+  font-weight: 500 !important;
+  line-height: 1.3;
+}
+
+/* The article body is a white bubble over the wallpaper. */
+html[data-theme="telegram"] .blog-content {
+  margin-top: 0.5rem;
+  padding: 1.25rem 1.5rem;
+  color: var(--tg-in-text);
+  background: var(--tg-in-bg);
+  border-radius: var(--tg-radius-default);
+  box-shadow: var(--tg-shadow-island);
+  font-size: 1rem !important;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+html[data-theme="telegram"] .blog-content h1,
+html[data-theme="telegram"] .blog-content h2,
+html[data-theme="telegram"] .blog-content h3,
+html[data-theme="telegram"] .blog-content h4,
+html[data-theme="telegram"] .blog-content h5,
+html[data-theme="telegram"] .blog-content h6 {
+  margin: 1.25rem 0 0.5rem;
+  color: inherit;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+html[data-theme="telegram"] .blog-content h1 {
+  font-size: 1.5rem;
+  margin-top: 0;
+}
+
+html[data-theme="telegram"] .blog-content h2 {
+  font-size: 1.3125rem;
+}
+
+html[data-theme="telegram"] .blog-content h3,
+html[data-theme="telegram"] .blog-content h4,
+html[data-theme="telegram"] .blog-content h5,
+html[data-theme="telegram"] .blog-content h6 {
+  font-size: 1.125rem;
+}
+
+html[data-theme="telegram"] .blog-content p {
+  margin-bottom: 0.75rem;
+  font-family: inherit !important;
+  font-size: 1rem !important;
+  line-height: 1.5 !important;
+}
+
+html[data-theme="telegram"] .blog-content blockquote {
+  margin: 0.75rem 0;
+  padding: 0.25rem 0.75rem;
+  color: inherit;
+  background: var(--tg-primary-tint);
+  border: 0;
+  border-left: 2px solid var(--tg-primary);
+  border-radius: 0.375rem;
+  font-style: normal !important;
+  font-family: inherit !important;
+}
+
+html[data-theme="telegram"] .blog-content ul,
+html[data-theme="telegram"] .blog-content ol {
+  margin-bottom: 0.75rem;
+  padding-left: 1.5rem;
+  font-family: inherit !important;
+  font-size: 1rem !important;
+  line-height: 1.5 !important;
+}
+
+html[data-theme="telegram"] .blog-content li {
+  margin-bottom: 0.25rem;
+}
+
+html[data-theme="telegram"] .blog-content code {
+  padding: 0.125rem 0.375rem;
+  color: var(--tg-code);
+  background: var(--tg-code-bg);
+  border: 0;
+  border-radius: 0.375rem;
+  font-family: "Roboto Mono", "Cascadia Mono", ui-monospace, SFMono-Regular,
+    Menlo, Consolas, monospace;
+  font-size: 0.875em;
+}
+
+html[data-theme="telegram"] .blog-content pre,
+html[data-theme="telegram"] .code-block pre {
+  margin: 0.75rem 0;
+  padding: 0.75rem 0.875rem;
+  color: inherit;
+  background: var(--tg-code-bg);
+  border: 0;
+  border-radius: 0.5rem;
+  font-family: "Roboto Mono", "Cascadia Mono", ui-monospace, SFMono-Regular,
+    Menlo, Consolas, monospace;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+html[data-theme="telegram"] .blog-content pre code,
+html[data-theme="telegram"] .code-block pre code {
+  padding: 0;
+  color: inherit;
+  background: transparent;
+  border-radius: 0;
+  font-size: inherit;
+}
+
+html[data-theme="telegram"] .copy-button {
+  top: 0.375rem !important;
+  right: 0.375rem !important;
+  padding: 0.2rem 0.5rem !important;
+  color: var(--tg-primary) !important;
+  background: rgba(255, 255, 255, 0.9) !important;
+  border: 0 !important;
+  border-radius: 0.375rem !important;
+  box-shadow: none !important;
+  font-family: inherit !important;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+html[data-theme="telegram"] .copied-notification {
+  top: 0.375rem !important;
+  right: 4.5rem !important;
+  padding: 0.2rem 0.5rem;
+  color: #ffffff !important;
+  background: rgba(32, 32, 32, 0.8);
+  border: 0 !important;
+  border-radius: var(--tg-radius-default-small) !important;
+  font-family: inherit !important;
+  font-size: 0.75rem;
+}
+
+html[data-theme="telegram"] .blog-content img,
+html[data-theme="telegram"] .blog-content video,
+html[data-theme="telegram"] .blog-content iframe {
+  border-radius: 0.5rem;
+}
+
+html[data-theme="telegram"] .blog-content table {
+  margin-bottom: 0.75rem;
+  overflow: hidden;
+  border-collapse: collapse;
+  border-radius: 0.5rem;
+  font-size: 0.9375rem;
+}
+
+html[data-theme="telegram"] .blog-content th,
+html[data-theme="telegram"] .blog-content td {
+  padding: 0.375rem 0.75rem;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+html[data-theme="telegram"] .blog-content th {
+  color: inherit;
+  background: rgba(0, 0, 0, 0.05);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+html[data-theme="telegram"] .blog-content details {
+  margin-bottom: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: var(--tg-code-bg);
+  border: 0;
+  border-radius: 0.5rem;
+  font-family: inherit !important;
+}
+
+html[data-theme="telegram"] .blog-content a {
+  color: var(--tg-link);
+  text-decoration: none;
+}
+
+html[data-theme="telegram"] .blog-content a:hover {
+  text-decoration: underline;
+}
+
+/* ── Table of contents ──────────────────────────────────────────────────── */
+
+html[data-theme="telegram"] .accordion .card {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+html[data-theme="telegram"] .accordion .card-header.toc-toggle {
+  padding: 0.625rem 0.75rem;
+  color: var(--tg-text) !important;
+  background: var(--tg-background) !important;
+  border: 1px solid var(--tg-borders) !important;
+  border-radius: var(--tg-radius-default-small) !important;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  margin-bottom: 0.375rem;
+}
+
+html[data-theme="telegram"] .accordion .card-header.toc-toggle.is-active {
+  color: var(--tg-primary) !important;
+  background: var(--tg-primary-tint) !important;
+  border-color: var(--tg-primary) !important;
+}
+
+html[data-theme="telegram"] .accordion .card-body {
+  padding: 0.5rem 0.75rem 0.75rem;
+  background: var(--tg-background);
+  border: 1px solid var(--tg-borders);
+  border-top: 0;
+  border-radius: 0 0 var(--tg-radius-default-small) var(--tg-radius-default-small);
+  font-size: 0.9375rem;
+}
+
+html[data-theme="telegram"] .accordion .hover\:bg-gray-100:hover {
+  background: var(--tg-chat-hover);
+  text-decoration: underline;
+}
+
+html[data-theme="telegram"] .hash-link {
+  color: var(--tg-text-secondary);
+  text-decoration: none;
+}
+
+/* ── About page ─────────────────────────────────────────────────────────── */
+
+html[data-theme="telegram"] .page-container {
+  max-width: 47.5rem;
+  padding: 1.5rem !important;
+  color: var(--tg-text);
+  background: var(--tg-background);
+  border-radius: var(--tg-radius-island);
+  box-shadow: var(--tg-shadow-island);
+}
+
+html[data-theme="telegram"] .about-title {
+  color: var(--tg-text) !important;
+  font-family: inherit !important;
+  font-size: 2.5rem !important;
+  font-weight: 500 !important;
+  line-height: 1.2;
+  margin: 0 0 0.5rem;
+}
+
+html[data-theme="telegram"] .bio {
+  color: var(--tg-text-secondary) !important;
+  font-family: inherit !important;
+  font-size: 1.125rem !important;
+  font-weight: 400 !important;
+  line-height: 1.5 !important;
+  margin-bottom: 1.5rem !important;
+}
+
+html[data-theme="telegram"] .section-title {
+  color: var(--tg-text-secondary) !important;
+  font-family: inherit !important;
+  font-size: 0.875rem !important;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.75rem !important;
+  opacity: 1 !important;
+}
+
+html[data-theme="telegram"] .meta-grid {
+  padding: 1rem;
+  color: var(--tg-text);
+  background: var(--tg-background-secondary);
+  border: 0 !important;
+  border-radius: var(--tg-radius-default) !important;
+}
+
+html[data-theme="telegram"] .social-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  color: var(--tg-text);
+  background: var(--tg-background);
+  border: 1px solid var(--tg-borders) !important;
+  border-radius: var(--tg-radius-default-small) !important;
+  font-family: inherit !important;
+  font-size: 0.9375rem !important;
+  font-weight: 500 !important;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+
+html[data-theme="telegram"] .social-chip:hover {
+  transform: none;
+  color: var(--tg-text);
+  background: var(--tg-chat-hover);
+  text-decoration: none;
+}
+
+html[data-theme="telegram"] .blog-list {
+  list-style: none;
+}
+
+html[data-theme="telegram"] .blog-list li::before {
+  content: "";
+}
+
+html[data-theme="telegram"] .blog-list a {
+  color: var(--tg-link) !important;
+  font-weight: 500 !important;
+  text-decoration: none;
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.15s ease;
+}
+
+html[data-theme="telegram"] .blog-list a:hover {
+  text-decoration: underline;
+}
+
+html[data-theme="telegram"] .gallery-item {
+  border: 0 !important;
+  border-radius: var(--tg-radius-default) !important;
+  overflow: hidden;
+  box-shadow: var(--tg-shadow-island) !important;
+}
+
+html[data-theme="telegram"] .gallery-item img {
+  border-radius: var(--tg-radius-default) !important;
+  transition: none !important;
+}
+
+html[data-theme="telegram"] .gallery-item:hover img {
+  transform: none;
+}
+
+/* ── Scrollbars ─────────────────────────────────────────────────────────── */
+
+html[data-theme="telegram"] .blog-content,
+html[data-theme="telegram"] .modal-body {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(90, 90, 90, 0.3) transparent;
+}
+
+html[data-theme="telegram"] .blog-content::-webkit-scrollbar,
+html[data-theme="telegram"] .modal-body::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+html[data-theme="telegram"] .blog-content::-webkit-scrollbar-thumb,
+html[data-theme="telegram"] .modal-body::-webkit-scrollbar-thumb {
+  background: rgba(90, 90, 90, 0.3);
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background-clip: padding-box;
+}
+
+/* ── Reduced motion ─────────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="telegram"] .btn,
+  html[data-theme="telegram"] .page-link,
+  html[data-theme="telegram"] .post-card__tag,
+  html[data-theme="telegram"] .blog-tag,
+  html[data-theme="telegram"] .social-chip,
+  html[data-theme="telegram"] .form-control {
+    transition: none;
+  }
+}
+

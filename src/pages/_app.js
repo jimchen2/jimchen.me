@@ -3,7 +3,11 @@
 import React from "react";
 import Head from "next/head";
 import "bootstrap/dist/css/bootstrap.min.css";
-import "@/layout/themes.css";
+// Keep theme styles in this order to preserve the cascade.
+import "@/layout/themes/picker.css";
+import "@/layout/themes/brutalist.css";
+import "@/layout/themes/telegram.css";
+import "@/layout/themes/doomer.css";
 import { ColorSchemeProvider } from "@/layout/theme";
 
 import MainLayout from "@/layout/MainLayout.js";
