@@ -154,106 +154,12 @@ export async function getArchiveTagCounts() {
   );
 }
 
-/**
- * Builds the "tags by year" chart data from the flat post list.
- *
- * Everything here is derived from the rows just fetched from the database —
- * nothing is hardcoded, so the chart always matches the archive above it and
- * updates itself as posts are added. Only real publication years are charted;
- * undated / "Current" placeholder rows are excluded (they are counted in
- * `undatedPosts` so the page can say so).
- */
-export function buildTagYearChart(posts, { topTagLimit = 15 } = {}) {
-  const charted = posts.filter(
-    (post) => post.year != null && post.year !== UNDATED_YEAR
-  );
-
-  // Oldest → newest, so the chart reads as a timeline.
-  const years = [...new Set(charted.map((post) => post.year))].sort(
-    (a, b) => a - b
-  );
-  const yearIndex = new Map(years.map((year, i) => [year, i]));
-
-  const postsPerYear = years.map(() => 0);
-  const tagMap = new Map(); // lowercased tag -> { tag, total, counts: number[] }
-
-  charted.forEach((post) => {
-    postsPerYear[yearIndex.get(post.year)] += 1;
-
-    post.tags.forEach((tag) => {
-      const key = tag.toLowerCase();
-      let entry = tagMap.get(key);
-
-      if (!entry) {
-        entry = { tag, total: 0, counts: years.map(() => 0) };
-        tagMap.set(key, entry);
-      }
-
-      entry.total += 1;
-      entry.counts[yearIndex.get(post.year)] += 1;
-    });
-  });
-
-  const byTotal = (a, b) => b.total - a.total || a.tag.localeCompare(b.tag);
-  const allTags = [...tagMap.values()].sort(byTotal);
-  const topTags = allTags.slice(0, topTagLimit);
-
-  const maxCell = allTags.reduce(
-    (max, entry) => Math.max(max, ...entry.counts),
-    0
-  );
-
-  const busiestIndex = postsPerYear.reduce(
-    (best, count, i) => (count > postsPerYear[best] ? i : best),
-    0
-  );
-
-  // The single most-used tag in each year (ties go to the tag with the
-  // higher all-time total, since `allTags` is already sorted that way).
-  const topTagPerYear = years.map((year, i) => {
-    let best = null;
-
-    allTags.forEach((entry) => {
-      if (entry.counts[i] > 0 && (!best || entry.counts[i] > best.count)) {
-        best = { tag: entry.tag, count: entry.counts[i] };
-      }
-    });
-
-    return { year, tag: best ? best.tag : null, count: best ? best.count : 0 };
-  });
-
-  return {
-    years,
-    postsPerYear,
-    topTags,
-    allTags,
-    maxCell,
-    undatedPosts: posts.length - charted.length,
-    stats: {
-      totalPosts: posts.length,
-      chartedPosts: charted.length,
-      distinctTags: allTags.length,
-      firstYear: years[0] ?? null,
-      lastYear: years[years.length - 1] ?? null,
-      busiestYear: years.length
-        ? { year: years[busiestIndex], count: postsPerYear[busiestIndex] }
-        : null,
-      mostUsedTag: allTags[0]
-        ? { tag: allTags[0].tag, count: allTags[0].total }
-        : null,
-      topTagPerYear,
-    },
-  };
-}
-
 /** Everything the archive page needs, fetched in parallel. */
 export async function getArchiveData() {
-  const [{ years, posts, totalPosts }, tags] = await Promise.all([
+  const [{ years, totalPosts }, tags] = await Promise.all([
     getArchiveByYear(),
     getArchiveTagCounts(),
   ]);
 
-  // The chart is computed from the very same database rows as the list above
-  // it — no second query, and no hardcoded numbers anywhere.
-  return { years, tags, totalPosts, tagYear: buildTagYearChart(posts) };
+  return { years, tags, totalPosts };
 }
