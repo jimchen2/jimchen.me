@@ -1,4 +1,4 @@
-import dbConnect from "@/lib/dbConnect";
+import blogs from "@/lib/blogs";
 
 /**
  * Fetches all blog data needed for sitemap generation
@@ -10,24 +10,17 @@ export default async function handler(req, res) {
   }
 
   try {
-    const pool = await dbConnect();
+    // Fetch all blogs with relevant sitemap data (Redis — see src/lib/blogs.js)
+    const blogRows = await blogs.getSitemapBlogs();
 
-    // Fetch all blogs with relevant sitemap data
-    const blogsQuery = `
-      SELECT blogid, date 
-      FROM blogs 
-      ORDER BY date DESC
-    `;
-    
-    const blogsResult = await pool.query(blogsQuery);
     res.status(200).json({
-      blogs: blogsResult.rows,
+      blogs: blogRows,
     });
   } catch (err) {
     console.error("Error fetching sitemap data:", err);
-    res.status(500).json({ 
-      message: "Error fetching sitemap data", 
-      error: err.message 
+    res.status(500).json({
+      message: "Error fetching sitemap data",
+      error: err.message,
     });
   }
 }

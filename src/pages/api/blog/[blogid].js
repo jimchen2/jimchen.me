@@ -1,25 +1,19 @@
-import dbConnect from "@/lib/dbConnect.js";
+import blogs from "@/lib/blogs";
 
 export default async function handler(req, res) {
-  const pool = await dbConnect();
-
   if (req.method === "GET") {
     const { blogid } = req.query;
 
     try {
-      const query = `
-        SELECT * FROM blogs 
-        WHERE blogid = $1 
-      `;
-      const values = [blogid];
+      const blog = await blogs.getBlogById(blogid);
 
-      const result = await pool.query(query, values);
-
-      if (!result.rows || result.rows.length === 0) {
+      if (!blog) {
         return res.status(404).json({ message: "Blog not found" });
       }
 
-      res.json(result);
+      // Keep the old `{ rows: [...] }` shape so existing consumers of this
+      // endpoint keep working.
+      res.json({ rows: [blog] });
     } catch (err) {
       res.status(500).json({ message: "Error fetching blog", error: err.message });
     }

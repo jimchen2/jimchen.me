@@ -1,11 +1,9 @@
 // pages/api/rss.js
 import RSS from "rss";
-import dbConnect from "../../lib/dbConnect";
+import blogs from "../../lib/blogs";
 
 export default async function handler(req, res) {
   try {
-    const pool = await dbConnect();
-
     const feed = new RSS({
       title: "Jim Chen's Blog",
       description: "Daily Journals and Tech Notes",
@@ -16,13 +14,10 @@ export default async function handler(req, res) {
       image_url: "https://jimchen.me/site-icon.png",
     });
 
-    // Get blogs sorted by date, limited to 15 most recent
-    const blogsResult = await pool.query(
-      "SELECT * FROM blogs ORDER BY date DESC LIMIT 15"
-    );
-    const blogs = blogsResult.rows;
+    // Get the 15 most recent blogs (by date), with bodies (Redis — see src/lib/blogs.js)
+    const recentBlogs = await blogs.getRecentBlogs(15);
 
-    blogs.forEach((blog) => {
+    recentBlogs.forEach((blog) => {
       feed.item({
         title: blog.title,
         description: blog.body,

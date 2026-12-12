@@ -1,4 +1,4 @@
-import dbConnect from "@/lib/dbConnect";
+import blogs from "@/lib/blogs";
 import React from "react";
 import Head from "next/head";
 import SingleBlog from "@/singleblog/singleBlog";
@@ -62,29 +62,23 @@ export async function getServerSideProps(context) {
   const { blogid } = context.params;
 
   try {
-    const pool = await dbConnect();
+    // Blogs live in Redis — see src/lib/blogs.js
+    const blogData = await blogs.getBlogById(blogid);
 
-    const query = `
-      SELECT blogid, type, title, body, date, word_count
-      FROM blogs
-      WHERE blogid = $1
-    `;
-    const result = await pool.query(query, [blogid]);
-
-    if (result.rows.length === 0) {
+    if (!blogData) {
       return {
         notFound: true,
       };
     }
 
-    // Get the raw blog data from the database
-    const blogData = result.rows[0];
-
-    // Create a new object that is JSON serializable
-    // by converting the Date object to a string.
+    // Create a new object that is JSON serializable for the page props
     const blog = {
-      ...blogData,
-      date: blogData.date.toISOString(), // <-- THE FIX
+      blogid: blogData.blogid,
+      type: blogData.type,
+      title: blogData.title,
+      body: blogData.body,
+      date: blogData.date, // ISO string from Redis (null when undated)
+      word_count: blogData.word_count,
     };
 
     return {

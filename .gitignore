@@ -14,6 +14,7 @@ public/media
 
 # testing
 /coverage
+/test-scratch
 
 # next.js
 /.next/
