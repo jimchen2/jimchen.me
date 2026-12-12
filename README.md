@@ -1,4 +1,4 @@
-Vercel, (Domain/CDN) Cloudflare
+Vercel (hosting), Cloudflare (domain/CDN)
 
 ## CSS and themes
 
@@ -20,104 +20,63 @@ Respect reduced-motion preferences when adding motion.
   files rather than scattering them through components. The theme selection
   and persistence logic lives in `src/layout/theme.js`.
 
-## Schema
+## Storage: Redis only
 
-### blogs (Redis)
+The running application uses Redis for **all** persistent data. It does not
+need a PostgreSQL connection or `POSTGRESQL_URL`/`DATABASE_URL` at runtime.
+Set `REDIS_URL` and `LIKES_SECRET_KEY` in local development and deployment.
+Use a `rediss://` Redis URL when your provider requires TLS.
 
-Blogs are stored **only in Redis** (connection via `REDIS_URL`). The client
-lives in `src/lib/redis.js`; all reads/writes go through `src/lib/blogs.js`.
-Likes, views and comments remain in PostgreSQL (below).
+The shared client is `src/lib/redis.js`. Blog operations are in
+`src/lib/blogs.js`, while likes, view counters, and threaded comments use
+`src/lib/interactions.js`.
 
-**Keys:**
+### Blog keys
 
-| Key                      | Type   | Contents                                        |
-| ------------------------ | ------ | ----------------------------------------------- |
-| `blogs`                  | SET    | every `blogid`                                  |
-| `blog:{blogid}`          | HASH   | blog metadata (no body)                         |
-| `blog:{blogid}:body`     | STRING | rendered HTML body                              |
-| `blogs:by_date`          | ZSET   | `blogid` → date epoch ms (`0` if undated)       |
-| `blogs:by_words`         | ZSET   | `blogid` → word count                           |
-| `blogs:by_type:{type}`   | SET    | `blogid`s carrying that tag                     |
-| `blogs:types`            | SET    | every tag currently in use                      |
+| Key                    | Type   | Contents                                      |
+| ---------------------- | ------ | --------------------------------------------- |
+| `blogs`                | SET    | every `blogid`                                |
+| `blog:{blogid}`        | HASH   | metadata and preview (body stored separately) |
+| `blog:{blogid}:body`   | STRING | rendered HTML body                            |
+| `blogs:by_date`        | ZSET   | `blogid` → date epoch ms                      |
+| `blogs:by_words`       | ZSET   | `blogid` → word count                         |
+| `blogs:by_type:{type}` | SET    | blogids carrying that tag                     |
+| `blogs:types`          | SET    | every tag currently in use                    |
 
-**`blog:{blogid}` hash fields:**
+`blog:{blogid}` contains `blogid`, `title`, `date`, `type`, `word_count`,
+`preview_image`, `preview_text`, `markdown_hash`, `created_at`, and `updated_at`.
+The body is kept separately so list/archive/sitemap reads avoid loading full
+HTML. Search fetches bodies as needed.
 
-| Field           | Format                                     |
-| --------------- | ------------------------------------------ |
-| `blogid`        | string (identity — there is no serial id)  |
-| `title`         | string                                     |
-| `date`          | ISO-8601 string or `""` (9999 = "current") |
-| `type`          | JSON array string, e.g. `["ml","systems"]` |
-| `word_count`    | integer as string                          |
-| `preview_image` | string                                     |
-| `preview_text`  | string (~35-word excerpt)                  |
-| `markdown_hash` | sha256 hex (drives skip/update on import)  |
-| `created_at`    | ISO-8601 string                            |
-| `updated_at`    | ISO-8601 string                            |
+### Likes, views, and comments
 
-The `body` lives in its own key so list/archive/sitemap reads never fetch
-full HTML. Search fetches all bodies in one pipeline and scans in memory.
+| Key pattern                         | Type   | Contents                                      |
+| ----------------------------------- | ------ | --------------------------------------------- |
+| `blog:{blogid}:likes`               | SET    | IPs that liked a post                         |
+| `blog:{blogid}:views`               | HASH   | individual view records (JSON values)         |
+| `blog:{blogid}:views:daily:{date}`  | SET    | IPs that viewed that post on that UTC date    |
+| `comments`                          | SET    | all comment UUIDs                             |
+| `comments:by_blog:{blogid}`         | SET    | UUIDs belonging to a blog                     |
+| `comment:{uuid}`                    | STRING | comment and threaded-reply data as JSON       |
 
-**Scripts:**
+### Scripts and PostgreSQL migration
 
-- `npm run blog:import` (`scripts/import-blogs.js`) — walks the repo for
-  markdown files and inserts/updates/deletes Redis posts by `markdown_hash`
-  (same behavior as the original Postgres import script).
-- `npm run blog:migrate` (`scripts/migrate-postgres-to-redis.js`) — one-time
-  copy of the existing Postgres `blogs` table into Redis (preserves
-  `created_at`/`updated_at`, verifies counts). The Postgres `blogs` table is
-  left untouched as a backup; drop it yourself once you're confident.
+- `npm run blog:import` reads repository Markdown and inserts, updates, or
+  removes blog entries in Redis.
+- `npm run data:migrate` copies the legacy PostgreSQL `blogs`, `blog_likes`,
+  `blog_views`, and `comments` tables into Redis. It requires `REDIS_URL` and
+  a temporary source connection string in `DATABASE_URL` (also accepts
+  `POSTGRESQL_URL` or `POSTGRES_URL`). The migration is copy-only: it does not
+  modify or drop the PostgreSQL tables. It verifies blog and comment counts.
+  `pg` is retained as a development dependency solely for this migration
+  utility; the deployed app does not import it or connect to PostgreSQL.
 
-### blog_likes
+**Safe migration procedure:** first configure the Redis URL and source
+`DATABASE_URL` in a local `.env` file (never commit it), install dependencies,
+then run `npm run data:migrate`. Confirm the summary and inspect the site using
+Redis. Only after confirming the migration, remove or shut down the old
+PostgreSQL database and remove the temporary source URL from `.env`.
 
-| Column     | Type                        | Collation | Nullable | Default                                |
-| ---------- | --------------------------- | --------- | -------- | -------------------------------------- |
-| id         | integer                     |           | not null | nextval('blog_likes_id_seq'::regclass) |
-| blogid     | character varying(36)       |           | not null |                                        |
-| user_ip    | inet                        |           |          |                                        |
-| created_at | timestamp without time zone |           |          | CURRENT_TIMESTAMP                      |
-
-**Indexes:**
-
-- `blog_likes_pkey` PRIMARY KEY, btree (id)
-- `blog_likes_blogid_ip` UNIQUE CONSTRAINT, btree (blogid, user_ip)
-
-**Foreign Keys:**
-
-- `blogid` → blogs(blogid) ON DELETE CASCADE
-
-### blog_views
-
-| Column    | Type                        | Collation | Nullable | Default                                |
-| --------- | --------------------------- | --------- | -------- | -------------------------------------- |
-| id        | integer                     |           | not null | nextval('blog_views_id_seq'::regclass) |
-| blogid    | character varying(36)       |           | not null |                                        |
-| user_ip   | inet                        |           |          |                                        |
-| referrer  | text                        |           |          |                                        |
-| viewed_at | timestamp without time zone |           |          | CURRENT_TIMESTAMP                      |
-
-**Indexes:**
-
-- `blog_views_pkey` PRIMARY KEY, btree (id)
-- `blog_views_blogid_idx` btree (blogid)
-- `idx_blog_views_check` btree (blogid, user_ip, (viewed_at::date))
-
-**Foreign Keys:**
-
-- `blogid` → blogs(blogid) ON DELETE CASCADE
-
-### comment
-
-| Column     | Type                        | Collation | Nullable | Default           |
-| ---------- | --------------------------- | --------- | -------- | ----------------- |
-| uuid       | text                        |           | not null |                   |
-| user_name  | text                        |           |          |                   |
-| text       | text                        |           |          |                   |
-| blog_id    | text                        |           |          |                   |
-| uppointer  | text[]                      |           |          | '{}'::text[]      |
-| date       | timestamp without time zone |           |          | CURRENT_TIMESTAMP |
-| updated_at | timestamp without time zone |           |          | CURRENT_TIMESTAMP |
-
-**Indexes:**
-
-- "comments_pkey" PRIMARY KEY, btree (uuid)
+Do not copy database credentials into source files, commit them, or paste them
+into chat. If a credential has been exposed, rotate it with its provider and
+update the deployment environment before use.

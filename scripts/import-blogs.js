@@ -2,7 +2,7 @@
 // scripts/import-blogs.js
 //
 // Walks the repository for markdown files and imports them into Redis —
-// the only place blogs live now (likes/views/comments stay in PostgreSQL).
+// the only place blog posts live now; interactions are also Redis-backed.
 //
 // Usage:   node scripts/import-blogs.js
 // Env:     REDIS_URL   e.g. redis://localhost:6379 or rediss://...

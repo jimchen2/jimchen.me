@@ -1,14 +1,10 @@
 // redis.js
-// Shared Redis client for blog storage.
-//
-// Blogs live in Redis (see src/lib/blogs.js for the key layout). Likes,
-// views and comments stay in PostgreSQL (see src/lib/dbConnect.js).
+// Shared Redis client for all application data: blog posts and interactions.
 const Redis = require("ioredis");
 
 const REDIS_URL = process.env.REDIS_URL;
 
-// Initialize cached connection object once (same pattern as dbConnect.js,
-// so serverless invocations / dev hot-reloads reuse a single client).
+// Initialize the client once so serverless invocations and dev hot-reloads reuse it.
 let cached = global.redis || (global.redis = { client: null });
 
 async function redisConnect() {
@@ -19,7 +15,7 @@ async function redisConnect() {
 
   if (!REDIS_URL) {
     throw new Error(
-      "REDIS_URL is not set. Blogs are stored in Redis — set REDIS_URL in your environment (see .env.example)."
+      "REDIS_URL is not set. App data is stored in Redis — set REDIS_URL in your environment (see .env.example)."
     );
   }
 
