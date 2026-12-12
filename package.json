@@ -7,9 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "blog:import": "node scripts/import-blogs.js",
-    "blog:migrate": "node scripts/migrate-postgres-to-redis.js",
-    "data:migrate": "node scripts/migrate-postgres-to-redis.js"
+    "blog:import": "node scripts/import-blogs.js"
   },
   "dependencies": {
     "@chakra-ui/react": "^3.27.1",
@@ -35,7 +33,6 @@
     "@vscode/markdown-it-katex": "^1.1.2",
     "dotenv": "^18.0.10",
     "jsdom": "^31.2.0",
-    "markdown-it": "^15.0.3",
-    "pg": "^8.23.1"
+    "markdown-it": "^15.0.3"
   }
 }
