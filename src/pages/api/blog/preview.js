@@ -1,4 +1,4 @@
-import dbConnect from "@/lib/dbConnect";
+import blogs from "@/lib/blogs";
 
 /**
  * Creates a relevant text snippet from a blog body based on a search term.
@@ -24,7 +24,8 @@ function getRelevantSnippet(body, searchterm, isTitleMatch) {
 }
 
 /**
- * Fetches a list of blog previews from the database with filtering, sorting, and searching.
+ * Fetches a list of blog previews from Redis with filtering, sorting, and
+ * searching. (Blogs live in Redis — see src/lib/blogs.js.)
  */
 export async function fetchBlogPreviews(
   start,
@@ -33,75 +34,16 @@ export async function fetchBlogPreviews(
   sort = "date_latest",
   searchterm = null
 ) {
-  const pool = await dbConnect();
-
-  // If searching, we need the full 'body' to create a relevant snippet.
-  // Otherwise, we use the pre-made 'preview_text'.
-  const selectClause = searchterm
-    ? `SELECT id, blogid, title, date, type, word_count, created_at, updated_at, preview_image, body`
-    : `SELECT id, blogid, title, date, type, word_count, created_at, updated_at, preview_image, preview_text`;
-
-  let query = `${selectClause} FROM blogs`;
-  let queryParams = [];
-  let conditions = [];
-
-  // Build WHERE conditions and params sequentially for safety
-  if (type) {
-    queryParams.push(type);
-    conditions.push(`$${queryParams.length} = ANY(type)`);
-  }
-
-  if (searchterm) {
-    queryParams.push(`%${searchterm}%`);
-    const searchIndex = queryParams.length;
-    // This logic matches hyphens in titles to spaces in the search term.
-    conditions.push(
-      `(REPLACE(title, '-', ' ') ILIKE $${searchIndex} OR body ILIKE $${searchIndex})`
-    );
-  }
-
-  // Combine conditions into a WHERE clause if any exist
-  if (conditions.length > 0) {
-    query += ` WHERE ${conditions.join(" AND ")}`;
-  }
-
-  // Define sort criteria.
-  // IMPORTANT: every ORDER BY needs a unique tie-breaker (`id`).
-  // Without it, rows that tie on `date` / `word_count` have no defined
-  // order, so PostgreSQL may order them differently between the
-  // page-1 and page-2 queries. With LIMIT/OFFSET pagination that makes
-  // the page boundary shift and the same post can appear on two pages
-  // (e.g. /a/085502 on both ?page=1 and ?page=2).
-  let sortQuery;
-  if (searchterm) {
-    // If searching, prioritize results where the title matches.
-    const searchIndex = queryParams.findIndex((p) => p.includes(searchterm));
-    sortQuery = `ORDER BY CASE WHEN REPLACE(title, '-', ' ') ILIKE $${
-      searchIndex + 1
-    } THEN 0 ELSE 1 END, date DESC, id DESC`;
-  } else {
-    // Standard sorting options
-    const sortCriteria = {
-      date_oldest: "date ASC, id ASC",
-      most_words: "word_count DESC, id DESC",
-      least_words: "word_count ASC, id ASC",
-      date_latest: "date DESC, id DESC",
-    };
-    sortQuery = `ORDER BY ${sortCriteria[sort] || sortCriteria.date_latest}`;
-  }
-  query += ` ${sortQuery}`;
-
-  // Add LIMIT and OFFSET for pagination. Indices are correct due to sequential building.
-  queryParams.push(count, start);
-  query += ` LIMIT $${queryParams.length - 1} OFFSET $${queryParams.length}`;
-
   try {
-    const result = await pool.query(query, queryParams);
-    return result.rows;
+    return await blogs.fetchBlogPreviews(
+      start,
+      count,
+      type,
+      sort,
+      searchterm
+    );
   } catch (error) {
     console.error("Error fetching blog previews:", error);
-    console.error("Failed Query:", query);
-    console.error("Failed Params:", queryParams);
     throw error;
   }
 }
@@ -148,36 +90,8 @@ export async function calculatePaginationInfo(
   type = null,
   searchterm = null
 ) {
-  const pool = await dbConnect();
-  let query = "SELECT COUNT(*) FROM blogs";
-  let queryParams = [];
-  let conditions = [];
-
-  // Build WHERE conditions sequentially
-  if (type) {
-    queryParams.push(type);
-    conditions.push(`$${queryParams.length} = ANY(type)`);
-  }
-
-  if (searchterm) {
-    queryParams.push(`%${searchterm}%`);
-    const searchIndex = queryParams.length;
-    // *** FIX APPLIED HERE ***
-    // This logic MUST match fetchBlogPreviews to ensure pagination is accurate.
-    conditions.push(
-      `(REPLACE(title, '-', ' ') ILIKE $${searchIndex} OR body ILIKE $${searchIndex})`
-    );
-  }
-
-  if (conditions.length > 0) {
-    query += ` WHERE ${conditions.join(" AND ")}`;
-  }
-
   try {
-    const result = await pool.query(query, queryParams);
-    const totalBlogs = parseInt(result.rows[0].count, 10);
-    const totalPages = Math.ceil(totalBlogs / count);
-    return { totalBlogs, totalPages };
+    return await blogs.calculatePaginationInfo(count, type, searchterm);
   } catch (error) {
     console.error("Error calculating pagination:", error);
     throw error;
@@ -188,21 +102,8 @@ export async function calculatePaginationInfo(
  * Fetches all unique blog types and their respective post counts.
  */
 export async function getBlogTypesWithCounts() {
-  const pool = await dbConnect();
-  // This query unnests the 'type' array and counts occurrences of each unique type.
-  const query = `
-    SELECT single_type AS type, COUNT(*) AS count
-    FROM blogs, UNNEST(type) AS single_type
-    WHERE type IS NOT NULL AND cardinality(type) > 0
-    GROUP BY single_type
-    ORDER BY count DESC;
-  `;
   try {
-    const result = await pool.query(query);
-    return result.rows.map((row) => ({
-      type: row.type,
-      count: parseInt(row.count, 10),
-    }));
+    return await blogs.getBlogTypesWithCounts();
   } catch (error) {
     console.error("Error getting blog types:", error);
     throw error;

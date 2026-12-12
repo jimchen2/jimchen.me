@@ -22,27 +22,51 @@ Respect reduced-motion preferences when adding motion.
 
 ## Schema
 
-### blogs
+### blogs (Redis)
 
-| Column        | Type                        | Collation | Nullable | Default                           |
-| ------------- | --------------------------- | --------- | -------- | --------------------------------- |
-| id            | integer                     |           | not null | nextval('blogs_id_seq'::regclass) |
-| blogid        | character varying(36)       |           | not null |                                   |
-| title         | text                        |           | not null |                                   |
-| date          | timestamp without time zone |           |          |                                   |
-| type          | text[]                      |           |          |                                   |
-| body          | text                        |           |          |                                   |
-| word_count    | integer                     |           |          |                                   |
-| created_at    | timestamp without time zone |           |          | CURRENT_TIMESTAMP                 |
-| updated_at    | timestamp without time zone |           |          | CURRENT_TIMESTAMP                 |
-| preview_image | text                        |           |          |                                   |
-| preview_text  | text                        |           |          |                                   |
-| markdown_hash | character varying(64)       |           |          |                                   |
+Blogs are stored **only in Redis** (connection via `REDIS_URL`). The client
+lives in `src/lib/redis.js`; all reads/writes go through `src/lib/blogs.js`.
+Likes, views and comments remain in PostgreSQL (below).
 
-**Indexes:**
+**Keys:**
 
-- `blogs_pkey` PRIMARY KEY, btree (id)
-- `blogs_blogid_key` UNIQUE CONSTRAINT, btree (blogid)
+| Key                      | Type   | Contents                                        |
+| ------------------------ | ------ | ----------------------------------------------- |
+| `blogs`                  | SET    | every `blogid`                                  |
+| `blog:{blogid}`          | HASH   | blog metadata (no body)                         |
+| `blog:{blogid}:body`     | STRING | rendered HTML body                              |
+| `blogs:by_date`          | ZSET   | `blogid` → date epoch ms (`0` if undated)       |
+| `blogs:by_words`         | ZSET   | `blogid` → word count                           |
+| `blogs:by_type:{type}`   | SET    | `blogid`s carrying that tag                     |
+| `blogs:types`            | SET    | every tag currently in use                      |
+
+**`blog:{blogid}` hash fields:**
+
+| Field           | Format                                     |
+| --------------- | ------------------------------------------ |
+| `blogid`        | string (identity — there is no serial id)  |
+| `title`         | string                                     |
+| `date`          | ISO-8601 string or `""` (9999 = "current") |
+| `type`          | JSON array string, e.g. `["ml","systems"]` |
+| `word_count`    | integer as string                          |
+| `preview_image` | string                                     |
+| `preview_text`  | string (~35-word excerpt)                  |
+| `markdown_hash` | sha256 hex (drives skip/update on import)  |
+| `created_at`    | ISO-8601 string                            |
+| `updated_at`    | ISO-8601 string                            |
+
+The `body` lives in its own key so list/archive/sitemap reads never fetch
+full HTML. Search fetches all bodies in one pipeline and scans in memory.
+
+**Scripts:**
+
+- `npm run blog:import` (`scripts/import-blogs.js`) — walks the repo for
+  markdown files and inserts/updates/deletes Redis posts by `markdown_hash`
+  (same behavior as the original Postgres import script).
+- `npm run blog:migrate` (`scripts/migrate-postgres-to-redis.js`) — one-time
+  copy of the existing Postgres `blogs` table into Redis (preserves
+  `created_at`/`updated_at`, verifies counts). The Postgres `blogs` table is
+  left untouched as a backup; drop it yourself once you're confident.
 
 ### blog_likes
 

@@ -1,12 +1,14 @@
 // archive.js
 // Data helpers for the /archive page: every published post, grouped by year,
 // plus every tag with the number of posts that carry it.
-import dbConnect from "@/lib/dbConnect";
+// Blogs live in Redis — see src/lib/blogs.js for the key layout.
+import blogs from "@/lib/blogs";
 
 /**
- * Normalises a `type` column value into a clean list of tag slugs.
- * The column is `text[]`, but older rows have shown up as comma-separated
- * strings, so both shapes are handled. Empty / whitespace tags are dropped.
+ * Normalises a `type` value into a clean list of tag slugs.
+ * Redis stores `type` as a JSON array of strings, but older data (and
+ * defensive parsing) may show up as a comma-separated string, so both shapes
+ * are handled. Empty / whitespace tags are dropped.
  */
 export function normaliseTags(type) {
   let raw = [];
@@ -35,7 +37,7 @@ export function normaliseTags(type) {
 
 /**
  * Formats a post date the same way the blog index does ("Mar 14, 2021").
- * Rows dated 9999-12-31 are the site's "current" placeholder; they stay in
+ * Posts dated 9999-12-31 are the site's "current" placeholder; they stay in
  * their own bucket so the real years read cleanly.
  */
 export const UNDATED_YEAR = 9999;
@@ -61,15 +63,24 @@ export function formatArchiveDate(value) {
  * Returns both the flat list and the year buckets the page renders.
  */
 export async function getArchiveByYear() {
-  const pool = await dbConnect();
+  const rows = await blogs.getAllBlogs();
 
-  const result = await pool.query(
-    `SELECT blogid, title, date, type, word_count
-       FROM blogs
-      ORDER BY date DESC NULLS LAST, id DESC`
-  );
+  // Same order as the old SQL: `ORDER BY date DESC NULLS LAST, id DESC`
+  // (the serial `id` is replaced by `blogid`, the Redis identity).
+  rows.sort((a, b) => {
+    const aMs = a.date ? new Date(a.date).getTime() : null;
+    const bMs = b.date ? new Date(b.date).getTime() : null;
 
-  const posts = result.rows.map((row) => {
+    if (aMs === null && bMs !== null) return 1; // nulls last
+    if (bMs === null && aMs !== null) return -1;
+    if (aMs !== bMs) return (bMs ?? 0) - (aMs ?? 0); // date DESC
+
+    if (a.blogid < b.blogid) return 1; // id DESC tie-break
+    if (a.blogid > b.blogid) return -1;
+    return 0;
+  });
+
+  const posts = rows.map((row) => {
     const date = row.date ? new Date(row.date) : null;
     const isValidDate = date && !Number.isNaN(date.getTime());
 
@@ -103,7 +114,7 @@ export async function getArchiveByYear() {
 
   return {
     years: order.map((key) => {
-      // Undated rows and the 9999 "current" placeholder sort last, since they
+      // Undated posts and the 9999 "current" placeholder sort last, since they
       // are the site's fallback buckets rather than real publication years.
       const isPlaceholder = key === "Undated" || key === UNDATED_YEAR;
 
@@ -123,20 +134,14 @@ export async function getArchiveByYear() {
 
 /**
  * Counts how many posts carry each tag. Posts are de-duplicated per tag so a
- * row that lists the same tag twice only counts once.
+ * post that lists the same tag twice only counts once.
  */
 export async function getArchiveTagCounts() {
-  const pool = await dbConnect();
-
-  const result = await pool.query(
-    `SELECT type
-       FROM blogs
-      WHERE type IS NOT NULL`
-  );
+  const rows = await blogs.getAllBlogs();
 
   const counts = new Map();
 
-  result.rows.forEach((row) => {
+  rows.forEach((row) => {
     normaliseTags(row.type).forEach((tag) => {
       const key = tag.toLowerCase();
       const existing = counts.get(key);

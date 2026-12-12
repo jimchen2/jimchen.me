@@ -1,4 +1,5 @@
 import dbConnect from "@/lib/dbConnect";
+import blogs from "@/lib/blogs";
 
 export default async function handler(req, res) {
   try {
@@ -62,8 +63,9 @@ export default async function handler(req, res) {
           return res.status(400).json({ error: "Missing required fields" });
         }
 
-        const blogValidationResult = await pool.query("SELECT 1 FROM blogs WHERE blogid = $1", [blog]);
-        if (blogValidationResult.rows.length === 0) {
+        // Blogs live in Redis now — only comments stay in PostgreSQL.
+        const blogExists = await blogs.blogExists(blog);
+        if (!blogExists) {
           return res.status(400).json({ error: "Invalid blog ID" });
         }
 
