@@ -1,6 +1,5 @@
 // blogs.js
-// Blog storage layer — blogs live in Redis; likes, views and comments stay
-// in PostgreSQL (see src/lib/dbConnect.js).
+// Blog storage layer — blog posts live in Redis.
 //
 // Redis schema (all keys are plain strings, no namespaces beyond the
 // prefixes below):
