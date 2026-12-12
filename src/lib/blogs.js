@@ -355,8 +355,7 @@ async function getSitemapBlogs() {
 }
 
 // ---------------------------------------------------------------------------
-// Write API (used by scripts/import-blogs.js and
-// scripts/migrate-postgres-to-redis.js)
+// Write API (used by scripts/import-blogs.js)
 // ---------------------------------------------------------------------------
 
 /**
@@ -390,7 +389,7 @@ async function getExistingBlogHashes() {
  * @param {object} [existing]  previous { created_at, type } from
  *   getExistingBlogHashes(), when updating.
  * @param {object} [timestamps]  optional { createdAt, updatedAt } overrides
- *   (used by the Postgres migration to preserve original timestamps).
+ *   to preserve original timestamps when re-importing.
  */
 async function upsertBlog(post, existing = null, timestamps = {}) {
   const redis = await redisConnect();
