@@ -154,7 +154,10 @@ class Utils {
       return null;
     }
 
-    const title = path.basename(filePath, ".md");
+    const filename = path.basename(filePath);
+    const title = path.basename(filePath, ".md").replace(/^\.+/, "");
+    const unlisted = filename.startsWith(".") ||
+      ["true", "yes", "1"].includes(String(metadata.unlisted).trim().toLowerCase());
 
     const normalizedPath = filePath.replace(/\\/g, "/");
     const parts = normalizedPath.split("/");
@@ -191,7 +194,9 @@ class Utils {
     }
 
     // Create hash including content, title, and date so updates trigger when path/filename changes
-    const hashPayload = content + title + (dateObj ? dateObj.getTime() : "");
+    // Match the content repository importer without changing existing listed hashes.
+    const hashPayload = content + title + (dateObj ? dateObj.getTime() : "") +
+      (unlisted ? "unlisted" : "");
     const markdownHash = crypto.createHash("sha256").update(hashPayload).digest("hex");
 
     return {
@@ -204,6 +209,7 @@ class Utils {
       filename: path.basename(filePath),
       preview_image: metadata.preview_image || "",
       preview_text: Utils.getPreviewText(cleanBody),
+      unlisted,
       markdown_hash: markdownHash,
     };
   }
@@ -286,7 +292,7 @@ class Utils {
     const parts = normalizedPath.split("/");
 
     // Check if any part of the path (folder or file) starts with a dot
-    if (parts.some(part => part.startsWith("."))) {
+    if (parts.slice(0, -1).some(part => part.startsWith("."))) {
       return false;
     }
 
@@ -302,7 +308,7 @@ async function walkDir(dir, callback) {
   const files = await fs.readdir(dir, { withFileTypes: true });
   for (const file of files) {
     // Skip hidden files and folders (starting with ".")
-    if (file.name.startsWith(".")) {
+    if (file.isDirectory() && file.name.startsWith(".")) {
       continue;
     }
 
