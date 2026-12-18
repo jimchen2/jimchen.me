@@ -17,7 +17,7 @@
     "ioredis": "^6.1.1",
     "js-cookie": "^3.0.5",
     "lucide-react": "^1.27.0",
-    "next": "^15.2.4",
+    "next": "^16.5.3",
     "react": "^19.0.0",
     "react-bootstrap": "^2.10.9",
     "react-dom": "^19.0.0",
