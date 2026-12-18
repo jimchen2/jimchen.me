@@ -63,7 +63,7 @@ export function formatArchiveDate(value) {
  * Returns both the flat list and the year buckets the page renders.
  */
 export async function getArchiveByYear() {
-  const rows = await blogs.getAllBlogs();
+  const rows = await blogs.getArchiveBlogs();
 
   // Same order as the old SQL: `ORDER BY date DESC NULLS LAST, id DESC`
   // (the serial `id` is replaced by `blogid`, the Redis identity).
@@ -137,7 +137,7 @@ export async function getArchiveByYear() {
  * post that lists the same tag twice only counts once.
  */
 export async function getArchiveTagCounts() {
-  const rows = await blogs.getAllBlogs();
+  const rows = await blogs.getArchiveBlogs();
 
   const counts = new Map();
 

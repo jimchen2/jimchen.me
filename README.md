@@ -43,9 +43,20 @@ The shared client is `src/lib/redis.js`. Blog operations are in
 | `blogs:types`          | SET    | every tag currently in use                    |
 
 `blog:{blogid}` contains `blogid`, `title`, `date`, `type`, `word_count`,
-`preview_image`, `preview_text`, `markdown_hash`, `created_at`, and `updated_at`.
+`preview_image`, `preview_text`, `markdown_hash`, `unlisted`, `created_at`, and
+`updated_at`.
 The body is kept separately so list/archive/sitemap reads avoid loading full
 HTML. Search fetches bodies as needed.
+
+### Unlisted posts
+
+A dot-prefixed Markdown filename (such as `.Weight-Loss.md`) or `unlisted: true`
+in frontmatter marks a post as unlisted. The importer skips hidden directories
+and strips leading dots from the post title. Posts still need a frontmatter ID.
+
+Unlisted posts remain public by direct URL and appear in `/archive`, including its
+tag counts. They are excluded from the home page, its search and tag counts,
+RSS, and the sitemap. Their post pages emit `noindex, follow`.
 
 ### Likes, views, and comments
 

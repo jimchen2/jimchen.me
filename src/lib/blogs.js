@@ -19,7 +19,7 @@
 // Hash fields (all strings, mirroring the old `blogs` table columns):
 //   blogid, title, date (ISO string or ""), type (JSON array string),
 //   word_count, preview_image, preview_text, markdown_hash,
-//   created_at (ISO), updated_at (ISO)
+//   unlisted ("1" or ""), created_at (ISO), updated_at (ISO)
 //
 // Reads return plain objects shaped like the old PostgreSQL rows
 // ({ blogid, title, date, type, word_count, preview_image, preview_text,
@@ -84,6 +84,7 @@ function parseBlogHash(hash) {
     preview_image: hash.preview_image || "",
     preview_text: hash.preview_text || "",
     markdown_hash: hash.markdown_hash || "",
+    unlisted: hash.unlisted === "1" || hash.unlisted === "true",
     created_at: hash.created_at || null,
     updated_at: hash.updated_at || null,
   };
@@ -131,15 +132,21 @@ async function getAllBlogIds() {
   return redis.smembers(BLOGS_KEY);
 }
 
-/** Every post (metadata + preview, no body unless requested). */
-async function getAllBlogs({ includeBody = false } = {}) {
+/** Listed posts by default (metadata + preview, no body unless requested). */
+async function getAllBlogs({ includeBody = false, includeUnlisted = false } = {}) {
   const redis = await redisConnect();
   const blogids = await redis.smembers(BLOGS_KEY);
-  const posts = await fetchPosts(redis, blogids);
+  const allPosts = await fetchPosts(redis, blogids);
+  const posts = includeUnlisted ? allPosts : allPosts.filter((post) => !post.unlisted);
   if (includeBody) {
     await attachBodies(redis, posts);
   }
   return posts;
+}
+
+/** The archive intentionally includes unlisted posts. */
+async function getArchiveBlogs() {
+  return getAllBlogs({ includeUnlisted: true });
 }
 
 /** A single post including its HTML body, or null when it does not exist. */
@@ -416,6 +423,7 @@ async function upsertBlog(post, existing = null, timestamps = {}) {
     preview_image: post.preview_image || "",
     preview_text: post.preview_text || "",
     markdown_hash: post.markdown_hash || "",
+    unlisted: post.unlisted ? "1" : "",
     created_at: createdAt,
     updated_at: updatedAt,
   });
@@ -510,6 +518,7 @@ module.exports = {
   // reads
   getAllBlogIds,
   getAllBlogs,
+  getArchiveBlogs,
   getBlogById,
   blogExists,
   fetchBlogPreviews,

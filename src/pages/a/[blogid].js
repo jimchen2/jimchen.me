@@ -33,7 +33,7 @@ export default function Blog({ blog, type, error }) {
       <Head>
         <title>{blog.title}</title>
         <meta name="description" content={description} />
-        <meta name="robots" content="index, follow" />
+        <meta name="robots" content={blog.unlisted ? "noindex, follow" : "index, follow"} />
         <meta name="keywords" content={`${typeString}, ${blog.title}, blog`} />
         <meta property="og:type" content="article" />
         <meta property="og:url" content={canonicalUrl} />
@@ -79,6 +79,7 @@ export async function getServerSideProps(context) {
       body: blogData.body,
       date: blogData.date, // ISO string from Redis (null when undated)
       word_count: blogData.word_count,
+      unlisted: blogData.unlisted,
     };
 
     return {
