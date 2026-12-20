@@ -560,6 +560,24 @@ html[data-theme="brutalist"] .copied-notification {
   text-transform: uppercase;
 }
 
+html[data-theme="brutalist"] .blog-copy-button {
+  background: transparent;
+  border: 2px solid var(--br-ink) !important;
+  border-radius: 0 !important;
+  color: var(--br-ink);
+  font-family: var(--br-mono) !important;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+html[data-theme="brutalist"] .blog-copy-button:hover,
+html[data-theme="brutalist"] .blog-copy-button[data-copied] {
+  background: var(--br-yellow);
+  opacity: 1;
+}
+
 html[data-theme="brutalist"] .blog-content img,
 html[data-theme="brutalist"] .blog-content video,
 html[data-theme="brutalist"] .blog-content iframe {

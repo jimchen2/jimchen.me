@@ -164,6 +164,33 @@ export const generateStyles = () => `
   to { opacity: 1; }
 }
 
+/* "Copy whole blog" button in the post header, next to the tags.
+   Unlike .copy-button above it is in normal flow, not inside a code block. */
+.blog-copy-button {
+  display: inline-block;
+  vertical-align: middle;
+  padding: 2px 8px;
+  margin-left: 0.25rem;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font-family: 'Lato', 'Segoe UI', sans-serif;
+  font-size: 12px;
+  line-height: 1.4;
+  transition: opacity 0.2s ease;
+}
+
+.blog-copy-button:hover {
+  opacity: 0.7;
+}
+
+.blog-copy-button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
 .blog-content a {
   text-decoration: underline;
   border-bottom: 1px solid transparent;

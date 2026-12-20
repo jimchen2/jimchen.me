@@ -6,6 +6,7 @@ import BlogLikeButton from "./bloglikebutton";
 import CodeBlock from "./codeBlock";
 import { generateStyles } from "./blogstylesHelper";
 import BlogViewCounter from "./blogViewCounter";
+import BlogCopyButton from "./blogCopyButton";
 
 function calculateBlogPadding(windowWidth = null) {
   const getPaddingValues = (width) => {
@@ -24,7 +25,7 @@ function calculateBlogPadding(windowWidth = null) {
 }
 
 // ── BlogHeader ──────────────────────────────────────────────────────────────
-const BlogHeader = ({ date, type, wordcount, blogid }) => {
+const BlogHeader = ({ date, type, wordcount, blogid, title }) => {
   const displayDate = date === "December 31, 9999" ? "Current" : date;
   const types = (Array.isArray(type) ? type : type.split(",")).map((t) =>
     t.trim()
@@ -59,7 +60,7 @@ const BlogHeader = ({ date, type, wordcount, blogid }) => {
           <BlogViewCounter blogid={blogid} />
         </small>
 
-        {/* Type tags */}
+        {/* Type tags + copy whole blog */}
         <div>
           {types.map((t) => (
             <a
@@ -70,6 +71,7 @@ const BlogHeader = ({ date, type, wordcount, blogid }) => {
               #{t.toLowerCase().replace(/\s+/g, "-")}
             </a>
           ))}
+          <BlogCopyButton title={title} />
         </div>
       </div>
     </div>
