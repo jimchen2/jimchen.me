@@ -377,7 +377,12 @@ export default function Archive({ years, tags, totalPosts }) {
   );
 }
 
-export async function getServerSideProps() {
+export async function getServerSideProps({ res }) {
+  // Same for every visitor; only changes when posts are imported.
+  res.setHeader(
+    "Cache-Control",
+    "public, s-maxage=300, stale-while-revalidate=86400"
+  );
   try {
     const { years, tags, totalPosts } = await getArchiveData();
 

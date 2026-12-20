@@ -60,6 +60,8 @@ function PreviewCard(props) {
                   <Card.Img
                     src={previewimage}
                     alt={title}
+                    loading="lazy"
+                    decoding="async"
                     className="post-card__image d-block d-md-none rounded-0"
                     style={{
                       width: "100%",

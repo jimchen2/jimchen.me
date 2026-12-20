@@ -2,6 +2,7 @@
  * Generates dynamic XML sitemap for the blog
  * Access at: https://yourdomain.com/sitemap.xml
  */
+import blogs from "@/lib/blogs";
 
 function generateSiteMap(blogs, types, baseUrl) {
   return `<?xml version="1.0" encoding="UTF-8"?>
@@ -37,17 +38,12 @@ export async function getServerSideProps({ req, res }) {
     const host = req.headers["host"];
     const baseUrl = `${protocol}://${host}`;
 
-    // Fetch sitemap data from our API
-    const response = await fetch(`${baseUrl}/api/sitemap-data`);
-    
-    if (!response.ok) {
-      throw new Error("Failed to fetch sitemap data");
-    }
-
-    const { blogs, types } = await response.json();
+    // Read the data layer in-process (was: an HTTP fetch back into this
+    // site's own /api/sitemap-data route, i.e. a second function hit).
+    const blogRows = await blogs.getSitemapBlogs();
 
     // Generate the XML sitemap
-    const sitemap = generateSiteMap(blogs, types, baseUrl);
+    const sitemap = generateSiteMap(blogRows, null, baseUrl);
 
     // Send the XML
     res.write(sitemap);

@@ -1,7 +1,7 @@
 import React from "react";
-import axios from "axios";
 import { useRouter } from "next/router";
 import BlogPreviewPage from "@/blogpreview/BlogPreviewPage";
+import { getBlogPreviewsPayload } from "@/pages/api/blog/preview";
 
 export async function getServerSideProps(context) {
   const { page = "1", type, sort, searchterm } = context.query;
@@ -10,35 +10,39 @@ export async function getServerSideProps(context) {
   // MODIFIED: Removed the "tech" fallback. Now effectiveType is exactly what comes from the URL.
   let effectiveType = type || null;
 
+  // Listings are the same for every visitor and only change when posts are
+  // imported, so let the CDN serve repeats instead of re-running SSR
+  // (and re-reading the whole catalog from Redis) on every hit.
+  context.res.setHeader(
+    "Cache-Control",
+    "public, s-maxage=60, stale-while-revalidate=600"
+  );
+
   try {
     const start = (pageNumber - 1) * 10;
-    let apiUrl = `${process.env.NEXT_PUBLIC_SITE}/api/blog/preview?start=${start}&count=10`;
 
-    // Only append type to the API URL if we have an explicit effectiveType
-    if (effectiveType) {
-      apiUrl += `&type=${effectiveType}`;
-    }
+    // Call the data layer in-process. This used to be an axios GET back
+    // into this site's own /api/blog/preview route — a full HTTP round
+    // trip (DNS/TLS plus a second serverless invocation) before any data
+    // was even read.
+    const payload = await getBlogPreviewsPayload(
+      start,
+      10,
+      effectiveType,
+      sort || "date_latest",
+      searchterm || null
+    );
 
-    if (sort) {
-      apiUrl += `&sort=${sort}`;
-    }
-
-    if (searchterm) {
-      apiUrl += `&searchterm=${encodeURIComponent(searchterm)}`;
-    }
-
-    const blogResponse = await axios.get(apiUrl);
-
-    const data = blogResponse.data.data || [];
-    const pagination = blogResponse.data.pagination || {};
-    const postTypeArray = blogResponse.data.filters?.types || [];
+    const data = payload.data || [];
+    const pagination = payload.pagination || {};
+    const postTypeArray = payload.filters?.types || [];
 
     if (pageNumber > 1 && pageNumber > pagination.totalPages) {
       let redirectUrl = "/";
       const queryParams = new URLSearchParams();
-      
+
       // Conditionally append query parameters
-      if (effectiveType) queryParams.set("type", effectiveType); 
+      if (effectiveType) queryParams.set("type", effectiveType);
       if (sort) queryParams.set("sort", sort);
       if (searchterm) queryParams.set("searchterm", searchterm);
       if (pagination.totalPages > 1) queryParams.set("page", pagination.totalPages);
@@ -85,13 +89,13 @@ function BlogPage({ data, pagination, type, postTypeArray, sort, searchterm }) {
   }
 
   return (
-    <BlogPreviewPage 
-      currentType={type} 
-      data={data} 
-      pagination={pagination} 
-      postTypeArray={postTypeArray} 
-      currentSort={sort} 
-      searchTerm={searchterm} 
+    <BlogPreviewPage
+      currentType={type}
+      data={data}
+      pagination={pagination}
+      postTypeArray={postTypeArray}
+      currentSort={sort}
+      searchTerm={searchterm}
     />
   );
 }

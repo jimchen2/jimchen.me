@@ -41,6 +41,9 @@ export default function Blog({ blog, type, error }) {
         <meta property="og:description" content={description} />
         <meta property="og:image" content={`${process.env.NEXT_PUBLIC_SITE}/default-blog-image.jpg`} />
         <link rel="canonical" href={canonicalUrl} />
+        {/* Only article bodies can contain rendered math — load KaTeX CSS
+            here instead of render-blocking every page via _document. */}
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css" />
       </Head>
 
       <div>
@@ -60,6 +63,13 @@ export default function Blog({ blog, type, error }) {
 
 export async function getServerSideProps(context) {
   const { blogid } = context.params;
+
+  // Post HTML only changes on re-import, and likes/views load client-side
+  // via API calls — so the page itself is safe to cache at the edge.
+  context.res.setHeader(
+    "Cache-Control",
+    "public, s-maxage=300, stale-while-revalidate=86400"
+  );
 
   try {
     // Blogs live in Redis — see src/lib/blogs.js
