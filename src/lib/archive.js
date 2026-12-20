@@ -62,8 +62,8 @@ export function formatArchiveDate(value) {
  * Fetches every published post (newest first) and groups it by year.
  * Returns both the flat list and the year buckets the page renders.
  */
-export async function getArchiveByYear() {
-  const rows = await blogs.getArchiveBlogs();
+export async function getArchiveByYear(prefetchedRows = null) {
+  const rows = prefetchedRows ?? (await blogs.getArchiveBlogs());
 
   // Same order as the old SQL: `ORDER BY date DESC NULLS LAST, id DESC`
   // (the serial `id` is replaced by `blogid`, the Redis identity).
@@ -136,8 +136,8 @@ export async function getArchiveByYear() {
  * Counts how many posts carry each tag. Posts are de-duplicated per tag so a
  * post that lists the same tag twice only counts once.
  */
-export async function getArchiveTagCounts() {
-  const rows = await blogs.getArchiveBlogs();
+export async function getArchiveTagCounts(prefetchedRows = null) {
+  const rows = prefetchedRows ?? (await blogs.getArchiveBlogs());
 
   const counts = new Map();
 
@@ -159,11 +159,14 @@ export async function getArchiveTagCounts() {
   );
 }
 
-/** Everything the archive page needs, fetched in parallel. */
+/** Everything the archive page needs, from a single catalog fetch. */
 export async function getArchiveData() {
+  // Fetch once and share the rows — the year grouping and the tag counts
+  // used to each re-read the hash of every post.
+  const rows = await blogs.getArchiveBlogs();
   const [{ years, totalPosts }, tags] = await Promise.all([
-    getArchiveByYear(),
-    getArchiveTagCounts(),
+    getArchiveByYear(rows),
+    getArchiveTagCounts(rows),
   ]);
 
   return { years, tags, totalPosts };

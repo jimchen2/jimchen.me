@@ -328,8 +328,7 @@ async function calculatePaginationInfo(
 }
 
 /** Every tag with the number of posts carrying it (count desc, tag asc). */
-async function getBlogTypesWithCounts() {
-  const posts = await getAllBlogs();
+function countBlogTypes(posts) {
   const counts = new Map();
 
   posts.forEach((post) => {
@@ -341,6 +340,39 @@ async function getBlogTypesWithCounts() {
   return Array.from(counts.entries())
     .map(([type, count]) => ({ type, count }))
     .sort((a, b) => b.count - a.count || a.type.localeCompare(b.type));
+}
+
+async function getBlogTypesWithCounts() {
+  return countBlogTypes(await getAllBlogs());
+}
+
+/**
+ * Everything the blog index needs, from a SINGLE catalog read: the page of
+ * previews, the pagination totals for the active filter/search, and the
+ * tag counts. This replaces the old pattern where the preview API ran
+ * fetchBlogPreviews + calculatePaginationInfo + getBlogTypesWithCounts as
+ * three separate calls — each of which re-fetched the hash of every post
+ * (and, when searching, the full HTML body of every post). One call here
+ * is one SMEMBERS + one pipelined HGETALL pass (plus one pipelined body
+ * fetch, only when searching).
+ */
+async function getBlogPreviewPage(
+  start,
+  count,
+  type = null,
+  sort = "date_latest",
+  searchterm = null
+) {
+  const posts = await getAllBlogs({ includeBody: Boolean(searchterm) });
+  const filtered = filterPosts(posts, { type, searchterm });
+  const sorted = sortPosts(filtered, sort, searchterm);
+
+  return {
+    posts: sorted.slice(start, start + count),
+    totalBlogs: filtered.length,
+    totalPages: Math.ceil(filtered.length / count),
+    types: countBlogTypes(posts),
+  };
 }
 
 /** The `limit` most recent posts, with bodies (for the RSS feed). */
@@ -524,6 +556,7 @@ module.exports = {
   fetchBlogPreviews,
   calculatePaginationInfo,
   getBlogTypesWithCounts,
+  getBlogPreviewPage,
   getRecentBlogs,
   getSitemapBlogs,
   // writes

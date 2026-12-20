@@ -110,6 +110,73 @@ export async function getBlogTypesWithCounts() {
   }
 }
 
+const validSorts = ["date_oldest", "date_latest", "most_words", "least_words"];
+
+// Blog content only changes when posts are (re)imported, so a short
+// in-process cache turns repeat hits for the same listing into a Redis-free
+// lookup. 30 s (plus the CDN's stale-while-revalidate below) bounds how
+// long a newly imported post can take to show up.
+const PAYLOAD_CACHE_TTL_MS = 30_000;
+const PAYLOAD_CACHE_MAX = 50;
+const payloadCache = new Map();
+
+/**
+ * Builds the full preview payload ({ data, pagination, filters }) in one
+ * data-layer pass — see blogs.getBlogPreviewPage. Shared by the API route
+ * below and by the index page's getServerSideProps, which calls this
+ * directly instead of making an HTTP request back into this API.
+ */
+export async function getBlogPreviewsPayload(
+  start,
+  count,
+  type = null,
+  sort = "date_latest",
+  searchterm = null
+) {
+  const cacheKey = JSON.stringify([start, count, type, sort, searchterm]);
+  const cached = payloadCache.get(cacheKey);
+  if (cached && cached.expiresAt > Date.now()) {
+    return cached.payload;
+  }
+
+  const { posts, totalBlogs, totalPages, types } =
+    await blogs.getBlogPreviewPage(start, count, type, sort, searchterm);
+
+  // Process the raw blog data to format dates and create snippets
+  const blogPreviews = await Promise.all(
+    posts.map((blog) => processAndSnippetBlog(blog, searchterm))
+  );
+
+  const payload = {
+    data: blogPreviews,
+    pagination: {
+      totalPages,
+      currentPage: Math.floor(start / count) + 1,
+      pageSize: count,
+      totalItems: totalBlogs,
+      // Echo back the params for frontend state management
+      type,
+      sort,
+      searchterm,
+    },
+    filters: {
+      types,
+      sortOptions: validSorts,
+    },
+  };
+
+  if (payloadCache.size >= PAYLOAD_CACHE_MAX) {
+    // Map iterates in insertion order — drop the oldest entry.
+    payloadCache.delete(payloadCache.keys().next().value);
+  }
+  payloadCache.set(cacheKey, {
+    payload,
+    expiresAt: Date.now() + PAYLOAD_CACHE_TTL_MS,
+  });
+
+  return payload;
+}
+
 export default async function handler(req, res) {
   if (req.method !== "GET") {
     res.setHeader("Allow", ["GET"]);
@@ -124,48 +191,24 @@ export default async function handler(req, res) {
     const sort = req.query.sort || "date_latest";
     const searchterm = req.query.searchterm || null;
 
-    const validSorts = [
-      "date_oldest",
-      "date_latest",
-      "most_words",
-      "least_words",
-    ];
     if (sort && !validSorts.includes(sort)) {
       return res.status(400).json({ message: "Invalid sort parameter" });
     }
 
-    // Perform data fetching in parallel for efficiency
-    const [blogPreviewsRaw, paginationInfo, typesWithCounts] = await Promise.all([
-      fetchBlogPreviews(start, count, type, sort, searchterm),
-      calculatePaginationInfo(count, type, searchterm),
-      getBlogTypesWithCounts(), // This is independent of filters
-    ]);
-    
-    // Process the raw blog data to format dates and create snippets
-    const blogPreviews = await Promise.all(
-      blogPreviewsRaw.map((blog) => processAndSnippetBlog(blog, searchterm))
+    const payload = await getBlogPreviewsPayload(
+      start,
+      count,
+      type,
+      sort,
+      searchterm
     );
-    
-    const { totalPages, totalBlogs } = paginationInfo;
 
-    // Return everything the frontend needs in a single, well-structured response
-    res.status(200).json({
-      data: blogPreviews,
-      pagination: {
-        totalPages,
-        currentPage: Math.floor(start / count) + 1,
-        pageSize: count,
-        totalItems: totalBlogs,
-        // Echo back the params for frontend state management
-        type,
-        sort,
-        searchterm,
-      },
-      filters: {
-        types: typesWithCounts,
-        sortOptions: validSorts,
-      },
-    });
+    // Listings have no per-user data, so let shared caches serve repeats.
+    res.setHeader(
+      "Cache-Control",
+      "public, s-maxage=60, stale-while-revalidate=300"
+    );
+    res.status(200).json(payload);
   } catch (err) {
     console.error("Error in blog API handler:", err);
     res
