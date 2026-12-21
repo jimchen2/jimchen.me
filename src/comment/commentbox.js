@@ -2,6 +2,39 @@ import React, { useState, createContext, useContext } from "react";
 import { Card, Button, Form } from "react-bootstrap";
 import "bootstrap/dist/css/bootstrap.min.css";
 import axios from "axios";
+import parse, { domToReact, Element, attributesToProps } from "html-react-parser";
+import MarkdownIt from "markdown-it";
+import styles from "./comment.module.css";
+
+// --- Markdown rendering for comment bodies ---
+// html:false keeps user-submitted comments from injecting raw HTML (XSS safe).
+// linkify turns bare URLs into links; breaks preserves single newlines so the
+// old `white-space: pre-wrap` behaviour is preserved for plain-text comments.
+const md = new MarkdownIt({
+  html: false,
+  linkify: true,
+  breaks: true,
+});
+
+// Render a comment's markdown source into safe React elements. Links open in a
+// new tab with rel="noopener noreferrer" to avoid reverse-tabnabbing.
+const renderComment = (text) => {
+  if (!text) return null;
+  const html = md.render(text);
+  const options = {
+    replace: (domNode) => {
+      if (domNode instanceof Element && domNode.name === "a") {
+        const props = attributesToProps(domNode.attribs);
+        return (
+          <a {...props} target="_blank" rel="noopener noreferrer">
+            {domToReact(domNode.children, options)}
+          </a>
+        );
+      }
+    },
+  };
+  return parse(html, options);
+};
 
 // --- Context for triggering comment list updates ---
 const CommentsContext = createContext();
@@ -119,7 +152,7 @@ function CommentBox({ embed = 0, user, date, comment, commentuuid, blogid }) {
         </Card.Subtitle>
       </Card.Header>
       <Card.Body>
-        <Card.Text style={{ whiteSpace: "pre-wrap" }}>{comment}</Card.Text>
+        <div className={styles.comment}>{renderComment(comment)}</div>
         <CommentReplyButton onReplyClick={toggleReply} />
         {showReply && (
           <div className="mt-3">

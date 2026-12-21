@@ -1,0 +1,125 @@
+/* Styles for markdown-rendered comment bodies.
+   Scoped via CSS Modules; child tags use :global() so they still match
+   the HTML that markdown-it emits. */
+
+.comment {
+  font-size: 15px;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  word-break: break-word;
+}
+
+.comment :global(p) {
+  margin: 0 0 0.6em;
+}
+
+.comment :global(p:last-child) {
+  margin-bottom: 0;
+}
+
+.comment :global(a) {
+  color: #0d6efd;
+  text-decoration: underline;
+  word-break: break-word;
+}
+
+.comment :global(strong),
+.comment :global(b) {
+  font-weight: 600;
+}
+
+.comment :global(em),
+.comment :global(i) {
+  font-style: italic;
+}
+
+.comment :global(code) {
+  background: rgba(135, 131, 120, 0.15);
+  padding: 0.12em 0.35em;
+  border-radius: 4px;
+  font-size: 0.88em;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+}
+
+.comment :global(pre) {
+  background: #2d2d2d;
+  color: #f8f8f2;
+  padding: 12px 14px;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin: 0 0 0.6em;
+}
+
+.comment :global(pre code) {
+  background: transparent;
+  padding: 0;
+  font-size: 0.85em;
+  color: inherit;
+}
+
+.comment :global(blockquote) {
+  border-left: 3px solid #adb5bd;
+  padding: 2px 0 2px 12px;
+  margin: 0.5em 0;
+  color: #6c757d;
+}
+
+.comment :global(blockquote p) {
+  margin-bottom: 0;
+}
+
+.comment :global(ul),
+.comment :global(ol) {
+  padding-left: 1.4em;
+  margin: 0 0 0.6em;
+}
+
+.comment :global(li) {
+  margin-bottom: 0.2em;
+}
+
+.comment :global(img) {
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+.comment :global(h1),
+.comment :global(h2),
+.comment :global(h3),
+.comment :global(h4),
+.comment :global(h5),
+.comment :global(h6) {
+  font-size: 1.05em;
+  font-weight: 600;
+  margin: 0.6em 0 0.4em;
+  line-height: 1.3;
+}
+
+.comment :global(h1:first-child),
+.comment :global(h2:first-child),
+.comment :global(h3:first-child),
+.comment :global(h4:first-child) {
+  margin-top: 0;
+}
+
+.comment :global(table) {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 0 0 0.6em;
+  font-size: 0.95em;
+}
+
+.comment :global(th),
+.comment :global(td) {
+  border: 1px solid #dee2e6;
+  padding: 4px 8px;
+  text-align: left;
+}
+
+.comment :global(hr) {
+  border: none;
+  border-top: 1px solid #dee2e6;
+  margin: 0.8em 0;
+}
