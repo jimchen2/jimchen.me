@@ -55,6 +55,7 @@ export function CommentInputBox({ commentuuid, blogid }) {
   const { triggerUpdate } = useComments();
   const [username, setUsername] = useState("");
   const [message, setMessage] = useState("");
+  const [errorMsg, setErrorMsg] = useState(null);
 
   const handleSubmitReply = async (e) => {
     e.preventDefault();
@@ -75,10 +76,14 @@ export function CommentInputBox({ commentuuid, blogid }) {
       // Clear form and trigger a refresh of the comment list
       setUsername("");
       setMessage("");
+      setErrorMsg(null);
       triggerUpdate();
     } catch (error) {
       console.error("Error submitting comment:", error);
-      // Optionally, show an error message to the user here
+      // Surface the server's reason (or a fallback) so the user isn't left
+      // guessing why the comment didn't post.
+      const serverMsg = error?.response?.data?.error;
+      setErrorMsg(serverMsg || "Failed to post comment. Please try again.");
     }
   };
 
@@ -110,6 +115,11 @@ export function CommentInputBox({ commentuuid, blogid }) {
             <Button variant="outline-primary" type="submit">
               Comment
             </Button>
+            {errorMsg && (
+              <div className="text-danger small mt-2" role="alert">
+                {errorMsg}
+              </div>
+            )}
           </Form>
         </Card.Body>
       </Card>

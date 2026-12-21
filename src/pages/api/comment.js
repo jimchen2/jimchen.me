@@ -24,11 +24,26 @@ export default async function handler(req, res) {
     }
 
     if (req.method === "POST") {
-      const { user, text, blog, uuid, parentid } = req.body || {};
+      // Next.js parses JSON bodies by default, but be defensive: a body sent
+      // as a raw string (or missing entirely) should not crash the handler.
+      let body = req.body;
+      if (typeof body === "string") {
+        try {
+          body = JSON.parse(body);
+        } catch {
+          body = {};
+        }
+      }
+      body = body || {};
+      const { user, text, blog, uuid, parentid } = body;
+
       if (!blog || !uuid || !text) {
         return res.status(400).json({ error: "Missing required fields" });
       }
-      if (!(await blogs.blogExists(blog))) {
+      // Validate against the blog hash — the same source of truth the page
+      // uses to render. (The `blogs` SET can drift out of sync and wrongly
+      // reject valid comments, so we no longer depend on it here.)
+      if (!(await blogs.getBlogById(blog))) {
         return res.status(400).json({ error: "Invalid blog ID" });
       }
       if (!/^[0-9a-f]{32}$/i.test(uuid)) {
