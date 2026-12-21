@@ -49,8 +49,10 @@ export default async function handler(req, res) {
       if (!/^[0-9a-f]{32}$/i.test(uuid)) {
         return res.status(400).json({ error: "Invalid UUID format" });
       }
-      if (typeof text !== "string" || text.length > 5000) {
-        return res.status(400).json({ error: "Comment text too long" });
+      // Accept comments of any length; only reject a malformed (non-string)
+      // payload. (The previous 5000-char cap was removed at the user's request.)
+      if (typeof text !== "string") {
+        return res.status(400).json({ error: "Comment text must be a string" });
       }
 
       const result = await interactions.addComment({
